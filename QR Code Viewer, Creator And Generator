@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Viewer, Creator and Generator | RMV APEX GROUP ™</title>
+
+  <!-- RMV APEX GROUP ™: SINGLE-LOAD THREE-DESTINATION GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-44LK10MTZQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-44LK10MTZQ');
+    gtag('config', 'G-M0D5RV7EFT');
+    gtag('config', 'G-LFT0NRT70J');
+  </script>
+
+  <!-- === MANDATORY APEX AURORA OPENGRAPH METADATA INJECTION === -->
+  <meta name="theme-color" content="#00E5FF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🔥 Ultimate QR Code Viewer, Creator and Generator | Free Instant Access">
+  <meta property="og:description" content="Engineered by RMV APEX GROUP ™. No sign-up required. Offline QR generator, camera scanner, image decoder, batch CSV creator, and 4.5:1 scan-safety auditor.">
+  <meta property="og:image" content="https://placehold.co/1200x630/0A0A1A/00E5FF?text=QR+Code+Viewer+Creator+%26+Generator%0A%0ABy+RMV%20APEX%20GROUP%20%E2%84%A2&font=Montserrat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="RMV APEX GROUP ™ Free Public Edition: QR Code Viewer, Creator and Generator. Generate URL, UPI, Wi-Fi, vCard, Email, SMS, WhatsApp, Geo & Calendar QRs offline with camera/image scanning, batch CSV export, and 4.5:1 WCAG contrast safety check.">
+
+  <!-- STRUCTURED DATA (SCHEMA.ORG JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QR Code Viewer, Creator and Generator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (Web Browser — Offline ES5 Monolith)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "publisher": { "@type": "Organization", "name": "RMV APEX GROUP ™" }
+  }
+  </script>
+
+  <!-- Base Fonts, Icons, Tailwind, QRCode, jsQR & JSZip CDNs (graceful offline fallback included) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              apex: {
+                primary: "#FFD700", amber: "#F57F17", milky: "#FFFDF7",
+                cream: "#FFF8DC", ink: "#050505", success: "#00894B",
+                danger: "#D92638", auroraBg: "#0A0A1A", auroraCyan: "#00E5FF"
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #FFD700; --secondary: #E6B800; --bg-sunshine-gold: #FFD700;
+      --bg-milky-white: #FFFDF7; --bg-milky-cream: #FFF8DC; --text-ink-black: #050505;
+      --surface: #FFFDF7; --surface-light: #FFF8DC; --text-light: #050505;
+      --text-muted: #334155; --accent: #00894B; --danger: #D92638;
+      --aurora-bg: #0A0A1A; --aurora-cyan: #00E5FF;
+      --z-critical: 9999; --shadow-glass: 0 10px 28px rgba(5, 5, 5, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--primary) 0%, #FFE55C 28%, #FFFDF7 62%, #FFF3B0 86%, #E6B800 100%);
+      background-attachment: fixed; color: var(--text-ink-black); margin: 0; padding: 0 0 68px 0;
+      overflow-x: hidden; scroll-behavior: smooth; transition: background 0.25s ease, color 0.25s ease;
+    }
+    .glass-panel {
+      background: rgba(255, 253, 247, 0.95); border: 1.5px solid rgba(5, 5, 5, 0.18);
+      border-radius: 16px; box-shadow: var(--shadow-glass); color: var(--text-ink-black);
+    }
+    .dark-vault-card {
+      background: #0B1526; color: #FFFFFF; border: 1.5px solid rgba(255, 215, 0, 0.5);
+      border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .apex-input {
+      width: 100%; padding: 0.65rem 0.85rem; border-radius: 0.75rem;
+      background: #FFFDF7; border: 1.5px solid #050505; color: #050505; font-size: 0.84rem;
+    }
+    .apex-input:focus { outline: 2px solid #F57F17; outline-offset: 1px; border-color: #F57F17; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #0091EA; outline-offset: 2px;
+    }
+
+    /* === APEX AURORA VIRAL THEME MODE === */
+    body.aurora-mode {
+      background: linear-gradient(135deg, var(--aurora-bg) 0%, #0F172A 52%, #050510 100%) !important;
+      color: #F8FAFC !important;
+    }
+    body.aurora-mode .glass-panel {
+      background: rgba(10, 10, 26, 0.92) !important;
+      border: 1.5px solid rgba(0, 229, 255, 0.48) !important;
+      color: #F8FAFC !important;
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.14) !important;
+    }
+    body.aurora-mode .text-\[\#050505\], body.aurora-mode h1, body.aurora-mode h2, body.aurora-mode h3, body.aurora-mode h4, body.aurora-mode label, body.aurora-mode strong {
+      color: #F8FAFC !important;
+    }
+    body.aurora-mode .text-\[\#334155\], body.aurora-mode .text-\[\#1E293B\] { color: #94A3B8 !important; }
+    body.aurora-mode .bg-\[\#FFF8DC\] { background: #111827 !important; color: #F8FAFC !important; border-color: rgba(0, 229, 255, 0.45) !important; }
+    body.aurora-mode .bg-\[\#FFD700\] { background: var(--aurora-cyan) !important; color: var(--aurora-bg) !important; border-color: var(--aurora-cyan) !important; }
+    body.aurora-mode .apex-input, body.aurora-mode #resultOutputBox {
+      background: #0F172A !important; color: var(--aurora-cyan) !important; border-color: var(--aurora-cyan) !important;
+    }
+    body.aurora-mode .time-box { background: #0F172A !important; border-color: var(--aurora-cyan) !important; }
+    body.aurora-mode .time-box-label, body.aurora-mode .time-box-val { color: var(--aurora-cyan) !important; }
+    body.aurora-mode .toast { background: #0A0A1A !important; color: var(--aurora-cyan) !important; border-color: var(--aurora-cyan) !important; }
+    body.aurora-mode .qr-tab-btn.active { background: #00E5FF !important; color: #0A0A1A !important; border-color: #00E5FF !important; }
+
+    /* DUAL HORIZONTAL TIME BOX CONTAINERS */
+    .dual-horizontal-matrix-container { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .time-box {
+      display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 12px;
+      border: 1.5px solid #050505; box-shadow: 0 4px 10px rgba(0,0,0,0.08); min-width: 235px;
+    }
+    .time-box-local { background: #FFFDF7; border-left: 5px solid #0091EA; }
+    .time-box-ist { background: #FFF8DC; border-left: 5px solid #F57F17; }
+    .time-box-icon { font-size: 1.15rem; }
+    .time-box-content { display: flex; flex-direction: column; }
+    .time-box-label { font-size: 9px; font-weight: 800; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; color: #334155; }
+    .time-box-val { font-size: 11px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: #050505; }
+
+    .floating-widget-container { position: fixed; bottom: 72px; right: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 9998; }
+    .float-btn {
+      width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: #FFFFFF; cursor: pointer; border: 2px solid #050505;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3); text-decoration: none;
+    }
+    .btn-wa { background: #16A34A; }
+    .btn-support { background: #DC2626; }
+    .modal-overlay {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; background: rgba(5, 5, 5, 0.84);
+      backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center;
+      z-index: var(--z-critical); padding: 14px;
+    }
+    .modal-overlay.active { display: flex !important; }
+    #toast-container { position: fixed; top: 20px; right: 20px; z-index: 10005; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast {
+      background: #FFFDF7; color: #050505; border: 2px solid #050505; border-left: 6px solid #00894B;
+      font-weight: 700; padding: 0.85rem 1.2rem; border-radius: 12px; display: flex; align-items: center;
+      gap: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); max-width: 360px; pointer-events: auto; font-size: 0.82rem;
+    }
+    .toast.toast-danger { border-left-color: #D92638; background: #FFF5F5; }
+    .view-content { display: none; }
+    .view-content.active { display: block !important; }
+    .qr-panel { display: none; }
+    .qr-panel.active { display: block !important; }
+    .qr-tab-btn.active { background: #FFD700; color: #050505; border: 1.5px solid #050505; font-weight: 900; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr)); gap: 1.2rem; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    #qrPreviewStage {
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+    }
+    #rmvSmartStickyBar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 9990;
+      background: #0B1526; color: #F8FAFC; border-top: 2px solid var(--aurora-cyan);
+      padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+    @media print {
+      body { background: #FFFFFF !important; color: #050505 !important; padding-bottom: 0; }
+      .floating-widget-container, .modal-overlay, #rmvSmartStickyBar, aside, nav, .no-print { display: none !important; }
+      .glass-panel { box-shadow: none !important; border: 1px solid #000 !important; }
+      #qrPrintSheetArea { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-[#050505]">
+
+  <!-- Top Navigation Command Bar (MOBILE-FIXED: md:sticky md:top-0) -->
+  <nav class="glass-panel rounded-none px-4 md:px-6 py-3.5 flex justify-between items-center md:sticky md:top-0 z-50 flex-wrap gap-3 border-t-0 border-x-0">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl" id="navBrandLogo">👑</span>
+      <div>
+        <h1 class="text-base md:text-lg font-black tracking-wider uppercase text-[#050505] leading-tight" id="navBrandTitle">RMV APEX GROUP ™</h1>
+        <p class="text-[10px] text-[#334155] font-mono tracking-wider font-semibold">QR Studio Free Edition | 3-GA4 | <span id="visitorStreakBadge" class="text-[#00894B] font-black">🔥 Visit #1</span> | <span id="loyaltyTierBadge" class="font-bold">Member</span></p>
+      </div>
+    </div>
+
+    <!-- TWO INDEPENDENT HORIZONTAL TIME BOXES -->
+    <div class="dual-horizontal-matrix-container" id="dualTimeMatrix">
+      <div class="time-box time-box-local" id="timeBoxVisitor">
+        <span class="time-box-icon">🌍</span>
+        <div class="time-box-content">
+          <span class="time-box-label">Visitor Local Device Time</span>
+          <span class="time-box-val" id="visitorTimeLive">Syncing Local Clock...</span>
+        </div>
+      </div>
+      <div class="time-box time-box-ist" id="timeBoxIndia">
+        <span class="time-box-icon">🇮🇳</span>
+        <div class="time-box-content">
+          <span class="time-box-label">India Standard Time (Asia/Kolkata • UTC +5:30)</span>
+          <span class="time-box-val" id="indiaTimeLive">Syncing IST Clock...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Master Global Navigation Controls -->
+    <div class="flex items-center gap-2 flex-wrap">
+      <button id="auroraThemeBtn" onclick="RMV_AuroraEngine.toggleTheme()" class="bg-[#0A0A1A] text-[#00E5FF] border border-[#00E5FF] font-black py-2 px-3 rounded-xl text-xs cursor-pointer">🌌 Apex Aurora</button>
+      <button onclick="RMV_ModeEngine.requestProLicense()" class="bg-[#0B1526] hover:brightness-110 text-[#FFD700] font-black py-2 px-3 rounded-xl text-xs cursor-pointer border border-[#FFD700]">🔒 Brand Studio (Pro Only)</button>
+      <button onclick="RMV_AuroraEngine.openSharingTextSheet()" class="bg-[#16A34A] hover:brightness-110 text-white font-black py-2 px-3 rounded-xl text-xs cursor-pointer border border-[#050505]"><i class="fa-solid fa-share-nodes"></i> 95+ Share Sheet</button>
+      <button onclick="RMV_App.openGoogleFormDirectly()" class="bg-[#0091EA] hover:brightness-110 text-white font-black py-2 px-3 rounded-xl shadow text-xs uppercase cursor-pointer border border-[#050505]">Google Form</button>
+      <button onclick="RMV_App.triggerLead('Custom Enterprise QR & SaaS Build')" class="bg-[#FFD700] hover:bg-[#FFC107] text-[#050505] font-black py-2 px-3 rounded-xl shadow text-xs uppercase cursor-pointer border border-[#050505]">Custom SaaS</button>
+      <button onclick="RMV_App.showModal('pricingModal')" class="bg-[#FFF8DC] border border-[#050505] hover:bg-[#FFD700] text-[#050505] font-bold py-2 px-3 rounded-xl text-xs cursor-pointer">15 Tiers</button>
+      <button onclick="RMV_App.clearWorkspace()" class="bg-[#DC2626] hover:brightness-110 text-white font-black py-2 px-3 rounded-xl text-xs cursor-pointer border border-[#050505]">Clear</button>
+      <button onclick="RMV_DownloadEngine.exportStandaloneHTML('QR_Code_Studio')" class="bg-[#050505] hover:bg-gray-800 text-[#FFD700] font-bold py-2 px-3 rounded-xl text-xs cursor-pointer">.HTML</button>
+    </div>
+  </nav>
+
+  <!-- Master Layout Body -->
+  <div class="flex flex-1 flex-col md:flex-row">
+    <aside class="w-full md:w-72 glass-panel rounded-none border-r border-y-0 p-4 md:p-5 flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-y-auto shrink-0">
+      <button id="btn-dossier" onclick="RMV_App.switchTab('view-dossier')" class="nav-btn w-full text-left px-4 py-3 rounded-xl bg-[#FFD700] text-[#050505] border border-[#050505] font-black flex items-center gap-3 text-sm shadow cursor-pointer shrink-0"><i class="fa-solid fa-qrcode w-5 text-center"></i> QR Studio Workspace</button>
+      <button id="btn-ecosystem" onclick="RMV_App.switchTab('view-ecosystem')" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-[#FFF8DC] text-[#050505] font-semibold flex items-center gap-3 text-sm cursor-pointer shrink-0"><i class="fa-solid fa-globe w-5 text-center"></i> <span id="sidebarChannelCount">41</span>-Channel Ecosystem</button>
+      <button onclick="RMV_ModeEngine.requestProLicense()" class="w-full text-left px-4 py-3 rounded-xl bg-[#0B1526] text-[#FFD700] font-bold flex items-center gap-3 text-sm cursor-pointer shrink-0 border border-[#FFD700]/60"><i class="fa-solid fa-lock w-5 text-center"></i> White-Label &amp; Sections (Pro)</button>
+      <button onclick="RMV_AuroraEngine.openSharingTextSheet()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-[#FFF8DC] text-[#050505] font-semibold flex items-center gap-3 text-sm cursor-pointer shrink-0"><i class="fa-solid fa-rocket w-5 text-center text-[#0091EA]"></i> 95+ Sharing Text Sheet</button>
+      <button onclick="RMV_App.showModal('pricingModal')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-[#FFF8DC] text-[#050505] font-semibold flex items-center gap-3 text-sm cursor-pointer shrink-0"><i class="fa-solid fa-tags w-5 text-center"></i> 15-Tier Pricing Matrix</button>
+      <button onclick="RMV_App.showModal('supportModal')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-[#FFF8DC] text-[#050505] font-semibold flex items-center gap-3 text-sm cursor-pointer shrink-0"><i class="fa-solid fa-heart w-5 text-center text-[#D92638]"></i> Support Creator Vault</button>
+      <button onclick="RMV_App.showModal('indexerModal')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-[#FFF8DC] text-[#050505] font-semibold flex items-center gap-3 text-sm cursor-pointer shrink-0"><i class="fa-solid fa-code-branch w-5 text-center text-[#0077B6]"></i> Repository Indexer</button>
+      <button onclick="RMV_LeadEngine.exportLeadsCSV()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-[#FFF8DC] text-[#050505] font-semibold flex items-center gap-3 text-sm cursor-pointer shrink-0"><i class="fa-solid fa-database w-5 text-center text-[#00894B]"></i> Export Local Lead CRM (.CSV)</button>
+
+      <div class="mt-auto hidden md:block pt-4 border-t border-black/15 text-[11px] text-[#334155] text-center">
+        <span class="text-[#050505] font-extrabold">OFFLINE ES5 ZERO-QUOTA CORE</span><br>
+        RMV Brand-Locked Free Edition • Upgrade for White-Label
+      </div>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+      <div class="max-w-6xl mx-auto">
+
+        <!-- VIEW 1: MASTER CORPORATE DOSSIER & QR CODE STUDIO -->
+        <section id="view-dossier" class="view-content active">
+          <div id="clientHeroBannerSlot" data-pro-only="true" class="hidden mb-5 rounded-2xl overflow-hidden border border-[#050505]/30 shadow"></div>
+
+          <!-- Executive Header Card -->
+          <div class="glass-panel p-5 mb-5">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FFD700] text-[#050505] border border-[#050505]">Edition 01 · Free Public Utility</span>
+              <span id="dossierCredentialsLine" class="text-[11px] font-mono font-bold text-[#334155]">MahaRERA: A51900040703 • UDYAM: UDYAM-MH-18-0416132 • Trade ID: FMBDPA099</span>
+            </div>
+            <h2 id="dossierBrandHeading" class="text-xl md:text-2xl font-black tracking-tight text-[#050505] mt-1">QR CODE VIEWER, CREATOR AND GENERATOR — RMV APEX GROUP ™</h2>
+            <p id="dossierProprietorLine" class="text-sm md:text-base font-bold text-[#B45309] mt-0.5">PROPRIETOR &amp; SUPREME ADMINISTRATOR: RAMESH MEWALAL VISHWAKARMA 🚩</p>
+            <p id="dossierMetaLine" class="text-xs text-[#334155] font-semibold mt-0.5">Discover • Explore • Learn • Grow • Innovation • Enterprise • Excellence. | Shop No. 01, Kenny House, Plot No. 79, Lady Fatima Road, Opp. Mayfair Green, Poisar, Kandivali West, Mumbai – 400067, India | +91 8652025006</p>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5 no-print">
+            <div class="glass-panel p-3.5 text-center">
+              <div class="text-[10px] font-mono uppercase text-[#334155] font-bold">Content Types</div>
+              <div class="text-xl font-black tabular-nums mt-0.5">14 Types</div>
+            </div>
+            <div class="glass-panel p-3.5 text-center">
+              <div class="text-[10px] font-mono uppercase text-[#334155] font-bold">Scan Safety (WCAG)</div>
+              <div id="kpiContrastVal" class="text-xl font-black tabular-nums mt-0.5 text-[#00894B]">21.0:1 PASS</div>
+            </div>
+            <div class="glass-panel p-3.5 text-center">
+              <div class="text-[10px] font-mono uppercase text-[#334155] font-bold">Saved Library</div>
+              <div id="kpiSavedCount" class="text-xl font-black tabular-nums mt-0.5">0 QRs</div>
+            </div>
+            <div class="glass-panel p-3.5 text-center">
+              <div class="text-[10px] font-mono uppercase text-[#334155] font-bold">Privacy Mode</div>
+              <div class="text-xl font-black tabular-nums mt-0.5 text-[#0091EA]">100% Local</div>
+            </div>
+          </div>
+
+          <!-- DYNAMIC CLIENT CUSTOM SECTIONS (PRO/PAID ONLY) -->
+          <div id="rmvCustomSectionsTop" data-pro-only="true" class="space-y-4 mb-6"></div>
+          <div id="rmvCustomDetailsBar" data-pro-only="true" class="hidden glass-panel p-5 mb-6"></div>
+
+          <!-- ======================================================================
+               PRIMARY TOOL ASSET CORE (#primaryToolBody) — 8 BESPOKE WORKSPACES
+               ====================================================================== -->
+          <div class="glass-panel p-5 md:p-6 mb-6" id="primaryToolBody">
+            <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+              <span class="text-[10px] uppercase font-mono text-[#050505] font-bold bg-[#FFD700] px-3 py-1 rounded-full border border-[#050505]">ISO/IEC 18004 • 0ms Browser-RAM QR Engine</span>
+              <span class="text-[10px] font-mono text-[#334155] font-bold">Zero Cloud Upload • DPDP Act 2023 &amp; GDPR Local-Only</span>
+            </div>
+
+            <!-- 8 Workspace Tabs -->
+            <div class="flex flex-wrap gap-1.5 mb-4 pb-3 border-b border-black/15 no-print" role="tablist">
+              <button type="button" id="tabBtn-gen" onclick="QR_Studio.switchPanel('gen')" class="qr-tab-btn active px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-plus-circle"></i> 01. Creator &amp; Generator</button>
+              <button type="button" id="tabBtn-scan" onclick="QR_Studio.switchPanel('scan')" class="qr-tab-btn px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-camera"></i> 02. Scanner &amp; Image Decoder</button>
+              <button type="button" id="tabBtn-viewer" onclick="QR_Studio.switchPanel('viewer')" class="qr-tab-btn px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-eye"></i> 03. Live Viewer &amp; Compare</button>
+              <button type="button" id="tabBtn-presets" onclick="QR_Studio.switchPanel('presets')" class="qr-tab-btn px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-wand-magic-sparkles"></i> 04. Presets &amp; Demo Desk</button>
+              <button type="button" id="tabBtn-batch" onclick="QR_Studio.switchPanel('batch')" class="qr-tab-btn px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-layer-group"></i> 05. Batch CSV &amp; ZIP</button>
+              <button type="button" id="tabBtn-library" onclick="QR_Studio.switchPanel('library')" class="qr-tab-btn px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-book-bookmark"></i> 06. Library &amp; History</button>
+              <button type="button" id="tabBtn-export" onclick="QR_Studio.switchPanel('export')" class="qr-tab-btn px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-file-export"></i> 07. Export &amp; Print Center</button>
+              <button type="button" id="tabBtn-help" onclick="QR_Studio.switchPanel('help')" class="qr-tab-btn px-3 py-2 rounded-xl text-xs bg-[#FFF8DC] border border-[#050505]/30 cursor-pointer"><i class="fa-solid fa-shield-halved"></i> 08. Help, API &amp; Privacy</button>
+            </div>
+
+            <!-- PANEL 01: QR CREATOR & GENERATOR -->
+            <div id="panel-gen" class="qr-panel active">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label for="qrTypeSelect" class="block text-xs font-bold mb-1">QR Content Type (14 Formats):</label>
+                      <select id="qrTypeSelect" onchange="QR_Studio.onTypeChange()" class="apex-input font-semibold">
+                        <option value="url">🌐 Website URL</option>
+                        <option value="upi">₹ UPI Payment (NPCI BHIM)</option>
+                        <option value="wifi">📶 Wi-Fi Network Credentials</option>
+                        <option value="vcard">👤 Contact Card (vCard 3.0)</option>
+                        <option value="whatsapp">💬 WhatsApp Chat Link</option>
+                        <option value="email">📧 Email (with Subject &amp; Body)</option>
+                        <option value="phone">📞 Phone Number (tel:)</option>
+                        <option value="sms">✉️ SMS Message</option>
+                        <option value="geo">📍 Location / Map (Geo)</option>
+                        <option value="calendar">📅 Calendar Event (ICS)</option>
+                        <option value="social">🔗 Social Media Profile</option>
+                        <option value="business">🏢 Business Info Summary</option>
+                        <option value="text">📝 Plain Text / Message</option>
+                        <option value="custom">⚙️ Custom Raw QR Payload</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="qrTitleInput" class="block text-xs font-bold mb-1">QR Title / Filename Label:</label>
+                      <input type="text" id="qrTitleInput" dir="auto" class="apex-input" placeholder="e.g., Shop Counter UPI QR" value="RMV Apex Group Portal">
+                    </div>
+                  </div>
+
+                  <div id="qrDynamicFields" class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 space-y-2.5"></div>
+
+                  <div>
+                    <label for="userInputField" class="block text-xs font-bold mb-1">Formatted QR Payload (Auto-Built or Edit Directly):</label>
+                    <textarea id="userInputField" rows="2" dir="auto" class="apex-input font-mono text-xs resize-none" placeholder="https://rmvapexgroup.blogspot.com/">https://rmvapexgroup.blogspot.com/</textarea>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                      <span class="text-xs font-black uppercase">🎨 Advanced QR Customisation</span>
+                      <span id="qrContrastBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#00894B] text-white">Contrast: 21.0:1 (PASS)</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                      <div>
+                        <label for="qrFgColor" class="block font-bold mb-1">Foreground</label>
+                        <input type="color" id="qrFgColor" value="#050505" onchange="QR_Studio.generateLive()" class="w-full h-9 rounded border border-black cursor-pointer">
+                      </div>
+                      <div>
+                        <label for="qrBgColor" class="block font-bold mb-1">Background</label>
+                        <input type="color" id="qrBgColor" value="#FFFFFF" onchange="QR_Studio.generateLive()" class="w-full h-9 rounded border border-black cursor-pointer">
+                      </div>
+                      <div>
+                        <label for="qrSizeRange" class="block font-bold mb-1">Size: <span id="qrSizeVal">280</span>px</label>
+                        <input type="range" id="qrSizeRange" min="160" max="512" step="16" value="280" oninput="document.getElementById('qrSizeVal').textContent=this.value; QR_Studio.generateLive()" class="w-full">
+                      </div>
+                      <div>
+                        <label for="qrEcLevel" class="block font-bold mb-1">Error Correction</label>
+                        <select id="qrEcLevel" onchange="QR_Studio.generateLive()" class="apex-input py-1.5 text-xs">
+                          <option value="L">L (7% Recovery)</option>
+                          <option value="M" selected>M (15% Balanced)</option>
+                          <option value="Q">Q (25% Logo-Ready)</option>
+                          <option value="H">H (30% Max Safety)</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                      <div>
+                        <label for="qrMargin" class="block font-bold mb-1">Quiet Zone (Margin)</label>
+                        <select id="qrMargin" onchange="QR_Studio.generateLive()" class="apex-input py-1.5 text-xs">
+                          <option value="2">Compact (2px)</option>
+                          <option value="12" selected>Standard (12px)</option>
+                          <option value="24">Wide Print (24px)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="qrCaptionText" class="block font-bold mb-1">Frame Caption</label>
+                        <input type="text" id="qrCaptionText" oninput="QR_Studio.generateLive()" class="apex-input py-1.5 text-xs" placeholder="Scan Me • RMV Apex Group">
+                      </div>
+                      <div>
+                        <label for="qrLogoUpload" class="block font-bold mb-1">Center Logo (PNG/JPG)</label>
+                        <input type="file" id="qrLogoUpload" accept="image/png,image/jpeg,image/webp" onchange="QR_Studio.handleLogoUpload(this)" class="apex-input py-1 text-[10px]">
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 text-xs items-center">
+                      <label class="flex items-center gap-1.5 font-semibold cursor-pointer"><input type="checkbox" id="qrRoundedFrame" onchange="QR_Studio.generateLive()" checked> Rounded Card Frame</label>
+                      <label class="flex items-center gap-1.5 font-semibold cursor-pointer"><input type="checkbox" id="qrTransparentBg" onchange="QR_Studio.generateLive()"> Transparent PNG Bg</label>
+                      <button type="button" onclick="QR_Studio.removeLogo()" class="text-[11px] font-bold text-[#D92638] underline cursor-pointer">Remove Logo</button>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="handleMasterExecution()" class="bg-[#FFD700] hover:bg-[#FFC107] text-[#050505] font-black py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider cursor-pointer border border-[#050505]"><i class="fa-solid fa-bolt"></i> Generate &amp; Validate QR</button>
+                    <button type="button" onclick="QR_Studio.saveCurrentToLibrary()" class="bg-[#00894B] text-white font-bold py-2.5 px-3.5 rounded-xl text-xs cursor-pointer border border-[#050505]"><i class="fa-solid fa-bookmark"></i> Save to Library</button>
+                    <button type="button" onclick="QR_Studio.loadSamplePreset('upi')" class="bg-[#050505] text-[#FFD700] font-bold py-2.5 px-3.5 rounded-xl text-xs cursor-pointer"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Demo UPI</button>
+                    <button type="button" onclick="RMV_App.startVoiceInput()" class="bg-[#FFF8DC] text-[#050505] font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer border border-[#050505]"><i class="fa-solid fa-microphone"></i> Voice</button>
+                    <button type="button" onclick="RMV_App.speakOutput()" class="bg-[#FFF8DC] text-[#050505] font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer border border-[#050505]"><i class="fa-solid fa-volume-high"></i> Read</button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col items-center">
+                  <div class="w-full p-4 rounded-2xl bg-[#FFFDF7] border-2 border-[#050505] flex flex-col items-center justify-center min-h-[340px] shadow-inner">
+                    <div id="qrPreviewStage" class="p-3 bg-white border border-black/15 rounded-2xl flex flex-col items-center">
+                      <div id="qrRenderTarget" class="flex items-center justify-center"></div>
+                      <div id="qrCaptionPreview" class="mt-2 text-xs font-black text-[#050505] tracking-wide text-center"></div>
+                    </div>
+                    <p id="qrSafetyWarning" class="hidden mt-2 text-[11px] font-bold text-[#D92638] text-center bg-[#FFF5F5] px-2.5 py-1 rounded-lg border border-[#D92638]"></p>
+                  </div>
+                  <div class="w-full grid grid-cols-3 gap-2 mt-3 text-[11px] font-bold">
+                    <button type="button" onclick="QR_Studio.exportQRImage('png')" class="bg-[#0A0A1A] text-[#00E5FF] border border-[#00E5FF] py-2 rounded-xl cursor-pointer"><i class="fa-solid fa-download"></i> PNG</button>
+                    <button type="button" onclick="QR_Studio.exportQRImage('jpeg')" class="bg-[#0A0A1A] text-[#00E5FF] border border-[#00E5FF] py-2 rounded-xl cursor-pointer"><i class="fa-solid fa-image"></i> JPEG</button>
+                    <button type="button" onclick="QR_Studio.exportAuthenticSVG()" class="bg-[#FFD700] text-[#050505] border border-[#050505] py-2 rounded-xl cursor-pointer"><i class="fa-solid fa-bezier-curve"></i> Real SVG</button>
+                  </div>
+                  <div class="w-full grid grid-cols-2 gap-2 mt-2 text-[11px] font-bold">
+                    <button type="button" onclick="window.print()" class="bg-[#FFF8DC] border border-[#050505] py-2 rounded-xl cursor-pointer"><i class="fa-solid fa-print"></i> Print / PDF Sheet</button>
+                    <button type="button" onclick="QR_Studio.copyPayload()" class="bg-[#FFF8DC] border border-[#050505] py-2 rounded-xl cursor-pointer"><i class="fa-regular fa-copy"></i> Copy Payload</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 02: QR CODE SCANNER & IMAGE DECODER (HARDENED FOR ANDROID/WEBVIEW + FILE/HTTPS/LOCALHOST) -->
+            <div id="panel-scan" class="qr-panel">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-4 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 space-y-3">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 class="text-sm font-black uppercase">📷 Live Camera QR Scanner</h3>
+                    <span id="qrContextBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#050505] text-[#FFD700]">Checking Context...</span>
+                  </div>
+                  <p id="qrCameraEnvNotice" class="text-[11px] text-[#334155] leading-snug">Camera scanning requires HTTPS or localhost and browser permission. If opened via local file/content URI, use Image Upload or "Open in Browser".</p>
+                  <div class="relative rounded-xl overflow-hidden bg-black min-h-[220px] flex items-center justify-center border border-[#050505]">
+                    <video id="qrVideo" class="w-full max-h-[260px] object-cover hidden" playsinline webkit-playsinline muted></video>
+                    <canvas id="qrScanCanvas" class="hidden"></canvas>
+                    <div id="qrCameraPlaceholder" class="text-xs text-slate-300 font-mono text-center p-4">Camera inactive. Tap "Start Camera" or upload a QR image.</div>
+                  </div>
+                  <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <button type="button" onclick="QR_Studio.startCamera()" class="bg-[#16A34A] text-white px-3.5 py-2 rounded-xl border border-[#050505] cursor-pointer"><i class="fa-solid fa-video"></i> Start Camera</button>
+                    <button type="button" onclick="QR_Studio.stopCamera()" class="bg-[#DC2626] text-white px-3.5 py-2 rounded-xl border border-[#050505] cursor-pointer"><i class="fa-solid fa-stop"></i> Stop</button>
+                    <button type="button" onclick="QR_Studio.switchCameraFacing()" class="bg-[#050505] text-[#FFD700] px-3 py-2 rounded-xl cursor-pointer"><i class="fa-solid fa-rotate"></i> Flip Front/Rear</button>
+                    <button type="button" id="qrTorchBtn" onclick="QR_Studio.toggleTorch()" class="bg-[#FFFDF7] text-[#050505] px-3 py-2 rounded-xl border border-[#050505] cursor-pointer"><i class="fa-solid fa-lightbulb"></i> Torch</button>
+                  </div>
+                  <div id="qrScannerDiagnostic" class="text-[11px] font-mono text-[#334155] bg-[#FFFDF7] p-2.5 rounded-lg border border-black/15">Status: Ready (offline jsQR + BarcodeDetector fallback).</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 space-y-3">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 class="text-sm font-black uppercase">🖼️ Upload / Drag-Drop / Paste QR Image</h3>
+                    <button type="button" onclick="QR_Studio.decodeCurrentGeneratorQR()" class="bg-[#FFD700] text-[#050505] border border-[#050505] px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer">Test Current QR</button>
+                  </div>
+                  <label id="qrDropZone" for="qrDecodeFileInput" class="block p-5 rounded-xl border-2 border-dashed border-[#050505] bg-[#FFFDF7] text-center cursor-pointer hover:bg-[#FFF8DC] transition">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-[#0091EA] mb-2"></i>
+                    <p class="text-xs font-bold">Tap to choose PNG, JPG, JPEG or WebP image</p>
+                    <p class="text-[10px] text-[#334155] mt-1">Also supports drag-and-drop &amp; clipboard paste (Ctrl+V)</p>
+                    <input type="file" id="qrDecodeFileInput" accept="image/png,image/jpeg,image/webp,image/*" onchange="QR_Studio.onDecodeFileChange(this)" class="mt-3 text-xs max-w-full">
+                  </label>
+                  <div id="decodedResultCard" class="p-3.5 rounded-xl bg-[#0B1526] text-white border border-[#00E5FF] space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono uppercase text-[#00E5FF] font-bold">Decoded Result Preview</span>
+                      <span id="decodedTypeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-700">Waiting</span>
+                    </div>
+                    <pre id="decodedTextOutput" class="text-xs font-mono whitespace-pre-wrap break-all text-slate-200 min-h-[48px]">No QR code decoded yet.</pre>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-bold pt-1">
+                      <button type="button" onclick="QR_Studio.copyDecoded()" class="bg-[#00E5FF] text-[#0A0A1A] px-2.5 py-1 rounded-lg cursor-pointer">Copy</button>
+                      <button type="button" id="openDecodedUrlBtn" onclick="QR_Studio.openDecodedUrlSafely()" class="hidden bg-[#FFD700] text-[#050505] px-2.5 py-1 rounded-lg cursor-pointer">Open Link (Confirm)</button>
+                      <button type="button" onclick="QR_Studio.exportDecodedTxt()" class="bg-slate-700 text-white px-2.5 py-1 rounded-lg cursor-pointer">Save .TXT</button>
+                      <button type="button" onclick="QR_Studio.sendDecodedToCreator()" class="bg-[#16A34A] text-white px-2.5 py-1 rounded-lg cursor-pointer">Edit in Creator</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 03: LIVE VIEWER & ZOOM COMPARISON -->
+            <div id="panel-viewer" class="qr-panel">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-black uppercase">Interactive Live Viewer (Zoom 50%–200% &amp; Contrast Check)</span>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <button type="button" onclick="QR_Studio.setViewerZoom(-0.25)" class="bg-[#FFF8DC] border border-[#050505] px-2.5 py-1 rounded-lg cursor-pointer">−</button>
+                  <span id="viewerZoomLabel" class="font-mono w-12 text-center">100%</span>
+                  <button type="button" onclick="QR_Studio.setViewerZoom(0.25)" class="bg-[#FFF8DC] border border-[#050505] px-2.5 py-1 rounded-lg cursor-pointer">+</button>
+                  <button type="button" onclick="QR_Studio.resetViewerZoom()" class="bg-[#050505] text-[#FFD700] px-2.5 py-1 rounded-lg cursor-pointer">Reset</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-6 rounded-2xl bg-white border-2 border-[#050505] flex flex-col items-center justify-center min-h-[260px] overflow-hidden">
+                  <span class="text-[10px] font-mono uppercase text-[#334155] mb-2">Light Surface Preview</span>
+                  <div id="viewerLightClone" class="transition-transform"></div>
+                </div>
+                <div class="p-6 rounded-2xl bg-[#0A0A1A] border-2 border-[#00E5FF] flex flex-col items-center justify-center min-h-[260px] overflow-hidden">
+                  <span class="text-[10px] font-mono uppercase text-[#00E5FF] mb-2">Dark Surface / Aurora Preview</span>
+                  <div id="viewerDarkClone" class="p-2 bg-white rounded-xl transition-transform"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 04: PRESETS & SAMPLE DEMO DESK -->
+            <div id="panel-presets" class="qr-panel">
+              <p class="text-xs text-[#334155] mb-3 font-semibold">Click any verified starter template below to populate the QR Creator instantly:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                <button type="button" onclick="QR_Studio.loadSamplePreset('url')" class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505] hover:bg-[#FFD700] text-left cursor-pointer"><strong>🌐 RMV Main Website</strong><br><span class="text-[11px] opacity-80">Official Blogger Hub URL</span></button>
+                <button type="button" onclick="QR_Studio.loadSamplePreset('upi')" class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505] hover:bg-[#FFD700] text-left cursor-pointer"><strong>₹ Official UPI QR</strong><br><span class="text-[11px] opacity-80">NPCI BHIM Payment Intent</span></button>
+                <button type="button" onclick="QR_Studio.loadSamplePreset('whatsapp')" class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505] hover:bg-[#FFD700] text-left cursor-pointer"><strong>💬 WhatsApp Direct</strong><br><span class="text-[11px] opacity-80">Pre-filled chat to +91 8652025006</span></button>
+                <button type="button" onclick="QR_Studio.loadSamplePreset('wifi')" class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505] hover:bg-[#FFD700] text-left cursor-pointer"><strong>📶 Office Guest Wi-Fi</strong><br><span class="text-[11px] opacity-80">WPA/WPA2 Auto-Connect QR</span></button>
+                <button type="button" onclick="QR_Studio.loadSamplePreset('vcard')" class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505] hover:bg-[#FFD700] text-left cursor-pointer"><strong>👤 Founder vCard 3.0</strong><br><span class="text-[11px] opacity-80">Save Ramesh Vishwakarma Contact</span></button>
+                <button type="button" onclick="QR_Studio.loadSamplePreset('geo')" class="p-3.5 rounded-xl bg-[#FFF8DC] border border-[#050505] hover:bg-[#FFD700] text-left cursor-pointer"><strong>📍 Kandivali Office Map</strong><br><span class="text-[11px] opacity-80">Geo coordinates (Mumbai-400067)</span></button>
+              </div>
+            </div>
+
+            <!-- PANEL 05: BATCH CSV QR GENERATION & ZIP -->
+            <div id="panel-batch" class="qr-panel">
+              <div class="space-y-3">
+                <p class="text-xs text-[#334155] font-semibold">Paste lines (`Label,Content`) or upload a `.CSV` file to generate multiple QR codes locally and export them as a genuine `.ZIP` archive (via JSZip 3.10.1):</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <input type="file" id="batchCsvFile" accept=".csv,text/csv" onchange="QR_Studio.loadBatchCsvFile(this)" class="apex-input text-xs sm:w-auto">
+                  <button type="button" onclick="QR_Studio.loadBatchSample()" class="bg-[#FFF8DC] border border-[#050505] px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">Load Sample Batch</button>
+                  <button type="button" onclick="QR_Studio.runBatchGeneration()" class="bg-[#FFD700] border border-[#050505] px-4 py-2 rounded-xl text-xs font-black cursor-pointer">⚡ Process Batch</button>
+                  <button type="button" onclick="QR_Studio.exportBatchZip()" class="bg-[#050505] text-[#00E5FF] border border-[#00E5FF] px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">📦 Download All .ZIP</button>
+                  <button type="button" onclick="QR_Studio.exportBatchCsvReport()" class="bg-[#00894B] text-white border border-[#050505] px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">📊 Report .CSV</button>
+                </div>
+                <textarea id="batchTextarea" rows="4" class="apex-input font-mono text-xs" placeholder="Website,https://rmvapexgroup.blogspot.com/&#10;Marketplace,https://rmvapexgroupmarketplaces.blogspot.com/&#10;Card,https://ramesh27952.wcard.me"></textarea>
+                <div id="batchStatusBar" class="text-xs font-mono font-bold text-[#00894B]"></div>
+                <div id="batchPreviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[340px] overflow-y-auto p-1"></div>
+              </div>
+            </div>
+
+            <!-- PANEL 06: LOCAL QR LIBRARY & HISTORY -->
+            <div id="panel-library" class="qr-panel">
+              <div class="flex flex-wrap gap-2 items-center justify-between mb-3">
+                <input type="text" id="librarySearchInput" oninput="QR_Studio.renderLibrary()" class="apex-input sm:max-w-xs text-xs py-1.5" placeholder="🔍 Search saved QRs by title or content...">
+                <div class="flex gap-2 text-xs font-bold">
+                  <button type="button" onclick="QR_Studio.exportLibraryJson()" class="bg-[#050505] text-[#FFD700] px-3 py-1.5 rounded-xl cursor-pointer">Export JSON</button>
+                  <button type="button" onclick="QR_Studio.clearLibrary()" class="bg-[#DC2626] text-white px-3 py-1.5 rounded-xl border border-[#050505] cursor-pointer">Clear All</button>
+                </div>
+              </div>
+              <p class="text-[11px] text-[#334155] mb-2">All saved QR codes are stored 100% locally in your browser (`localStorage`). Clearing browser site data will remove these records.</p>
+              <div id="qrLibraryList" class="space-y-2 max-h-[320px] overflow-y-auto"></div>
+            </div>
+
+            <!-- PANEL 07: EXPORT & PRINT SHEET CENTER -->
+            <div id="panel-export" class="qr-panel">
+              <div class="p-4 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 space-y-3">
+                <h3 class="text-sm font-black uppercase">Genuine Offline Export &amp; Print Center</h3>
+                <p class="text-xs text-[#334155]">Every format below is generated authentically inside your browser with zero server uploads and zero fake renamed extensions.</p>
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                  <button type="button" onclick="QR_Studio.exportQRImage('png')" class="bg-[#0A0A1A] text-[#00E5FF] border border-[#00E5FF] px-3.5 py-2 rounded-xl cursor-pointer">Download .PNG</button>
+                  <button type="button" onclick="QR_Studio.exportQRImage('jpeg')" class="bg-[#0A0A1A] text-[#00E5FF] border border-[#00E5FF] px-3.5 py-2 rounded-xl cursor-pointer">Download .JPEG</button>
+                  <button type="button" onclick="QR_Studio.exportAuthenticSVG()" class="bg-[#FFD700] text-[#050505] border border-[#050505] px-3.5 py-2 rounded-xl cursor-pointer">Download Vector .SVG</button>
+                  <button type="button" onclick="window.print()" class="bg-[#00894B] text-white border border-[#050505] px-3.5 py-2 rounded-xl cursor-pointer">Print A4 / Save .PDF</button>
+                  <button type="button" onclick="RMV_App.saveTextFormat('txt')" class="bg-[#FFFDF7] border border-[#050505] px-3.5 py-2 rounded-xl cursor-pointer">Payload .TXT</button>
+                  <button type="button" onclick="RMV_App.exportVcfContact()" class="bg-[#FFFDF7] border border-[#050505] px-3.5 py-2 rounded-xl cursor-pointer">RMV Contact .VCF</button>
+                  <button type="button" onclick="RMV_DownloadEngine.exportStandaloneHTML('QR_Code_Studio')" class="bg-[#050505] text-[#FFD700] px-3.5 py-2 rounded-xl cursor-pointer">Save Full Offline .HTML</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 08: HELP, DEVELOPER INFO & PRIVACY -->
+            <div id="panel-help" class="qr-panel">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="p-4 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 space-y-2">
+                  <h3 class="font-black uppercase text-sm">📖 Quick User Guide</h3>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li>Select any of the 14 QR content types in Tab 01 and enter details.</li>
+                    <li>Keep WCAG contrast ratio <strong>&gt;= 4.5:1</strong> for reliable scanning on all phones.</li>
+                    <li>Use Error Correction <strong>Q or H</strong> whenever adding a center logo.</li>
+                    <li>Camera scanning requires HTTPS or localhost and browser permission.</li>
+                    <li>Never open decoded links automatically — always inspect before confirming.</li>
+                  </ul>
+                </div>
+                <div class="p-4 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 space-y-2">
+                  <h3 class="font-black uppercase text-sm">🛠️ Developer &amp; Security Architecture</h3>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>QR Generator:</strong> QRCode.js (MIT) with authentic vector SVG export.</li>
+                    <li><strong>QR Decoder:</strong> jsQR + BarcodeDetector fallback in RAM.</li>
+                    <li><strong>Batch Archiver:</strong> JSZip 3.10.1 (MIT) for client-side DEFLATE .ZIP.</li>
+                    <li><strong>Security:</strong> OWASP XSS escaping, safe URL protocol allowlist, RFC-4180 CSV formula shield, and DPDP Act 2023 local-only privacy.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Structured Output & Audit Log -->
+            <div class="mt-5 pt-3 border-t border-black/15 no-print">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 bg-[#FFF8DC] p-2.5 rounded-xl border border-[#050505]/25">
+                <input type="text" id="findTextInput" class="apex-input text-xs py-1.5" placeholder="Find text in output...">
+                <input type="text" id="replaceTextInput" class="apex-input text-xs py-1.5" placeholder="Replace with...">
+                <button type="button" onclick="RMV_App.findAndReplaceOutput()" class="bg-[#050505] text-[#FFD700] font-bold py-1.5 px-3 rounded-xl text-xs uppercase cursor-pointer">Find &amp; Replace</button>
+              </div>
+              <label class="block text-xs font-bold text-[#050505] mb-1 font-mono">OUTPUT WORKSPACE &amp; AUDIT LOG:</label>
+              <div id="resultOutputBox" class="p-3.5 bg-[#FFF8DC] rounded-xl text-xs font-mono text-[#050505] border border-[#050505] min-h-[84px] max-h-[200px] overflow-y-auto whitespace-pre-wrap">Ready for QR generation, scanning, or batch CSV processing.</div>
+            </div>
+
+            <!-- POST-EXECUTION RESULT-REVEAL CONVERSION BANNER -->
+            <div id="postRunUpgradeBanner" class="hidden mt-3 p-3.5 rounded-xl bg-[#0B1526] text-white border border-[#00E5FF] flex flex-wrap items-center justify-between gap-2 no-print">
+              <div class="text-xs"><strong class="text-[#00E5FF]">⚡ QR Ready!</strong> Save this tool offline or inquire for the Pro White-Label Commercial Edition with Custom Brand, Social Links &amp; New Sections!</div>
+              <div class="flex gap-1.5 flex-wrap text-[11px] font-bold">
+                <button onclick="RMV_DownloadEngine.exportStandaloneHTML('QR_Studio')" class="bg-[#00E5FF] text-[#0A0A1A] px-2.5 py-1 rounded-lg cursor-pointer">Save Offline .HTML</button>
+                <button onclick="RMV_App.triggerLead('Post-Run Custom QR White-Label Build')" class="bg-[#FFD700] text-[#050505] px-2.5 py-1 rounded-lg cursor-pointer">Request Custom Build</button>
+                <button onclick="document.getElementById('postRunUpgradeBanner').classList.add('hidden')" class="bg-slate-700 text-white px-2 py-1 rounded-lg cursor-pointer">×</button>
+              </div>
+            </div>
+
+            <!-- LOCAL COMPUTER & BROWSER SPACE VAULT -->
+            <div class="mt-4 pt-3 border-t border-black/15 no-print">
+              <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                <span class="text-[11px] font-black uppercase font-mono">💾 Local Computer &amp; Device Space Vault (10-Slot Offline Saver):</span>
+                <span id="localSpaceMeter" class="text-[10px] font-mono font-bold text-[#00894B]">Measuring Local Space...</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2 mb-2">
+                <input type="text" id="vaultSlotName" class="apex-input text-xs py-1.5" placeholder="Name this local save (e.g., Event QR #1)...">
+                <button onclick="RMV_AuroraEngine.saveToLocalSlot()" class="bg-[#050505] text-[#FFD700] font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer shrink-0">💾 Save Slot</button>
+                <button onclick="RMV_AuroraEngine.saveDirectToComputer((document.getElementById('resultOutputBox')||{}).innerText||'', 'QR_Output.txt', 'text/plain')" class="bg-[#0091EA] text-white font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer border border-[#050505] shrink-0">💻 Save to PC</button>
+                <button onclick="if(confirm('Wipe ALL local saved slots and cache?')) RMV_App.purgeLocalStorage()" class="bg-[#DC2626] text-white font-bold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer border border-[#050505] shrink-0">☢️ Wipe Cache</button>
+              </div>
+              <div id="localSlotsList" class="max-h-32 overflow-y-auto bg-[#FFF8DC] p-2.5 rounded-xl border border-[#050505]/25"></div>
+            </div>
+
+            <!-- UNIVERSAL OMNICHANNEL "SHARING TEXT" QUICK BAR -->
+            <div class="mt-4 pt-3 border-t border-black/15 flex flex-wrap items-center gap-1.5 text-[11px] font-bold no-print">
+              <span class="font-mono uppercase mr-1">🚀 Sharing Text:</span>
+              <button onclick="RMV_AuroraEngine.openSharingTextSheet()" class="bg-[#0A0A1A] text-[#00E5FF] border border-[#00E5FF] px-2.5 py-1 rounded-lg cursor-pointer">📱 Open "Sharing text" Sheet (95+ Apps)</button>
+              <button onclick="RMV_AuroraEngine.shareToPlatform('copywithoutlink')" class="bg-[#FFF8DC] text-[#050505] border border-[#050505] px-2.5 py-1 rounded-lg cursor-pointer">🔗̸ Copy without link</button>
+              <button onclick="RMV_AuroraEngine.shareToPlatform('whatsapp')" class="bg-[#16A34A] text-white px-2.5 py-1 rounded-lg border border-[#050505] cursor-pointer">WhatsApp</button>
+              <button onclick="RMV_AuroraEngine.shareToPlatform('telegram')" class="bg-[#0088CC] text-white px-2.5 py-1 rounded-lg border border-[#050505] cursor-pointer">Telegram</button>
+              <button onclick="RMV_AuroraEngine.shareToPlatform('linkedin')" class="bg-[#0A66C2] text-white px-2.5 py-1 rounded-lg border border-[#050505] cursor-pointer">LinkedIn</button>
+              <button onclick="RMV_AuroraEngine.shareToPlatform('x')" class="bg-[#050505] text-white px-2.5 py-1 rounded-lg cursor-pointer">X</button>
+            </div>
+          </div>
+
+          <div id="rmvCustomSectionsBelowTool" data-pro-only="true" class="space-y-4 mb-6"></div>
+
+          <!-- In-App Feature Request Terminal -->
+          <div class="glass-panel p-5 mb-6 no-print">
+            <p class="text-xs font-black uppercase text-[#050505] mb-2">💡 In-App Feature Request Terminal: What Micro-SaaS should we build next?</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="featureReqInput" class="apex-input text-xs py-2" placeholder="Suggest a calculator, AI utility, or workflow tool...">
+              <button onclick="RMV_App.submitFeatureRequest()" class="bg-[#050505] text-[#FFD700] font-bold px-4 py-2 rounded-xl text-xs uppercase cursor-pointer shrink-0">Submit Request ➔</button>
+            </div>
+          </div>
+
+          <div id="rmvCustomSectionsFooter" data-pro-only="true" class="space-y-4 mb-6"></div>
+        </section>
+
+        <!-- VIEW 2: DYNAMIC 41-CHANNEL ECOSYSTEM DIRECTORY -->
+        <section id="view-ecosystem" class="view-content">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-black text-[#050505]">The <span id="ecosystemHeadingCount">41</span>-Channel Omni-Social &amp; Digital Ecosystem</h2>
+              <p id="ecosystemSubtext" class="text-xs md:text-sm text-[#1E293B] mt-1">Direct verified channels for RMV APEX GROUP ™ &amp; RMV APEX GROUP MARKETPLACE ™.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="ecosystemGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 0: POINT-WISE "SHARING TEXT" NATIVE & UNIVERSAL 95+ PLATFORM SHARE SHEET (#universalShareModal) -->
+  <div id="universalShareModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="dark-vault-card p-5 md:p-6 max-w-4xl w-full max-h-[92vh] overflow-y-auto relative border-t-4 border-t-[#00E5FF]">
+      <div class="w-12 h-1.5 bg-slate-500/60 rounded-full mx-auto mb-3"></div>
+      <button onclick="RMV_App.hideModal('universalShareModal')" class="absolute top-3 right-5 text-white hover:text-[#00E5FF] text-3xl font-bold cursor-pointer">×</button>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-xl font-black text-white tracking-wide">Sharing text</h2>
+          <p class="text-[11px] text-slate-300">Point-Wise Universal 95+ Platform Share Sheet • Deep-Link Text-Fragment Preview • 100% Client-Side</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#00E5FF]/20 text-[#00E5FF] border border-[#00E5FF]/50">95+ APPS &amp; PLATFORMS READY</span>
+      </div>
+      <div class="rounded-2xl bg-slate-800/90 border border-slate-600/80 p-3.5 mb-3 flex items-start justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-extrabold text-white mb-1 truncate">
+            Including link: <span id="shareIncludingLinkHost" class="text-[#00E5FF] font-mono">https://rmvapexgroup.blogspot.com/</span>
+          </div>
+          <div id="sharePreviewTextFragment" class="text-xs text-slate-300 font-mono break-all line-clamp-3 leading-relaxed">
+            "RMV APEX GROUP ™ — Instant 0ms Offline Tool Output" https://rmvapexgroup.blogspot.com/#:~:text=RMV%20APEX%20GROUP%20%E2%84%A2
+          </div>
+        </div>
+        <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('copywithlink')" title="Copy text with deep link" class="shrink-0 w-10 h-10 rounded-xl bg-slate-700 hover:bg-[#00E5FF] text-white hover:text-[#0A0A1A] flex items-center justify-center text-base font-bold cursor-pointer border border-slate-500">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('copywithoutlink')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-xs font-bold cursor-pointer"><i class="fa-solid fa-link-slash text-[#00E5FF]"></i><span>Copy without link</span></button>
+        <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('sendtodevice')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-xs font-bold cursor-pointer"><i class="fa-solid fa-laptop text-[#00E5FF]"></i><span>Send to your device</span></button>
+        <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('native')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#00E5FF] hover:brightness-110 text-[#0A0A1A] text-xs font-black cursor-pointer"><i class="fa-solid fa-share-from-square"></i><span>1-Tap Native Device Share</span></button>
+        <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('copypost')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FFD700] hover:brightness-110 text-[#050505] text-xs font-black cursor-pointer"><i class="fa-solid fa-bullhorn"></i><span>Copy Viral AIDA Post</span></button>
+      </div>
+      <div class="mb-4 pb-3 border-b border-slate-700/80">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2 font-bold">Direct WhatsApp Broadcast &amp; Verified VIP Contacts:</div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-bold">
+          <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('wabroadcast')" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/50 text-white flex flex-col items-center text-center gap-1 cursor-pointer"><span class="text-xl">📢</span><span class="text-[11px] leading-tight">New business broadcast</span><span class="text-[9px] text-emerald-400 font-mono">WhatsApp Business</span></button>
+          <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('waadmin')" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/50 text-white flex flex-col items-center text-center gap-1 cursor-pointer"><span class="text-xl">👑</span><span id="shareWaAdminHandle" class="text-[11px] leading-tight truncate w-full">@RAMESHMEWALALVISHW</span><span class="text-[9px] text-emerald-400 font-mono">Founder Direct WA</span></button>
+          <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('wacatalog')" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/50 text-white flex flex-col items-center text-center gap-1 cursor-pointer"><span class="text-xl">🛍️</span><span class="text-[11px] leading-tight">Commercial Catalogue</span><span class="text-[9px] text-emerald-400 font-mono">wa.me/c/Store</span></button>
+          <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('wachannel')" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/50 text-white flex flex-col items-center text-center gap-1 cursor-pointer"><span class="text-xl">📡</span><span class="text-[11px] leading-tight">Official WA Channel</span><span class="text-[9px] text-emerald-400 font-mono">Broadcast Channel</span></button>
+          <button type="button" onclick="RMV_AuroraEngine.shareToPlatform('blogger')" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-400/50 text-white flex flex-col items-center text-center gap-1 cursor-pointer col-span-2 sm:col-span-1"><span class="text-xl">&lt;/&gt;</span><span class="text-[11px] leading-tight">Website Embed Code</span><span class="text-[9px] text-amber-300 font-mono">1-Click &lt;iframe&gt;</span></button>
+        </div>
+      </div>
+      <div class="mb-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+        <label class="text-[11px] font-mono font-bold text-[#00E5FF] uppercase">Point-Wise All 95+ Share Options &amp; Platforms (01–95):</label>
+        <input type="text" id="sharePlatformSearchInput" oninput="RMV_AuroraEngine.filterSharePlatforms(this.value)" class="apex-input sm:max-w-xs py-1.5 text-xs" placeholder="🔍 Filter 95+ apps...">
+      </div>
+      <div id="all95SharePlatformsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 text-xs font-bold max-h-[44vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: 15-TIER PRICING MATRIX -->
+  <div id="pricingModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="glass-panel p-6 md:p-8 max-w-7xl w-full max-h-[90vh] overflow-y-auto relative border-t-4 border-t-[#FFD700]">
+      <button onclick="RMV_App.hideModal('pricingModal')" class="absolute top-4 right-5 text-[#050505] hover:text-[#D92638] text-3xl font-bold cursor-pointer">×</button>
+      <div class="text-center mb-8">
+        <span class="text-xs font-mono text-[#B45309] uppercase tracking-widest font-bold">Commercial Catalog</span>
+        <h2 class="text-2xl md:text-4xl font-black text-[#050505] mt-1">15-TIER GLOBAL PRICING MATRIX</h2>
+        <p class="text-xs text-[#334155] mt-2">Authoritative Base Currency: Indian Rupee (₹ / INR). Indicative Reference: USD, EUR, GBP, AED, CAD, AUD, SGD, JPY.</p>
+      </div>
+      <div class="pricing-grid mb-8" id="priceTierGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PAYMENT INSTRUCTIONS -->
+  <div id="checkoutModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="glass-panel p-6 md:p-8 max-w-md w-full text-center relative border-t-4 border-t-[#FFD700]">
+      <button onclick="RMV_App.hideModal('checkoutModal')" class="absolute top-4 right-4 text-[#050505] hover:text-[#D92638] text-2xl font-bold cursor-pointer">×</button>
+      <h2 class="text-xl font-black text-[#050505] mb-1 uppercase tracking-wider">Payment Instructions</h2>
+      <p class="text-xs text-[#334155] mb-4" id="checkoutTargetItem">Loading...</p>
+      <div class="bg-[#FFF8DC] rounded-xl p-4 border border-[#050505]/30 mb-4">
+        <p class="text-[#050505] font-bold text-[11px] uppercase tracking-wider mb-2">Option 1: UPI / Google Pay Intent</p>
+        <a id="gpayLink" href="tez://upi/pay?pa=rmvgroupsworld%40oksbi&amp;pn=Ramesh%20Mewalal%20Vishwakarma&amp;cu=INR" class="bg-[#050505] text-[#FFD700] font-black py-2.5 px-4 rounded-xl text-xs w-full flex items-center justify-center gap-2 mb-2">Open UPI / Google Pay Link</a>
+        <p class="text-[11px] text-[#050505] font-mono select-all">UPI ID: <span id="checkoutUpiText">rmvgroupsworld@oksbi</span></p>
+      </div>
+      <div class="bg-[#FFF8DC] rounded-xl p-4 border border-[#050505]/30 text-left mb-5">
+        <p class="text-[#050505] font-bold text-[11px] uppercase tracking-wider mb-2 text-center">Option 2: Direct Bank Transfer</p>
+        <div class="text-xs text-[#050505] leading-relaxed bg-[#FFFDF7] p-3 rounded-lg border border-[#050505]/20">
+          Bank: <strong id="checkoutBankName">State Bank of India (SBI)</strong>, <span id="checkoutBankBranch">Borivali West Branch, SV Road, Kora Kendra, Mumbai, Maharashtra, India</span><br>
+          Account: <strong id="checkoutAcctNum" class="select-all">10153494535</strong><br>
+          IFSC: <strong id="checkoutIfsc" class="select-all">SBIN0000551</strong><br>
+          Beneficiary: <strong id="checkoutBeneficiary">Ramesh Mewalal Vishwakarma</strong>
+        </div>
+      </div>
+      <button id="whatsappConfirmBtn" class="bg-[#16A34A] text-white font-black w-full py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer border border-[#050505]">Share Details on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SUPPORT CREATOR VAULT -->
+  <div id="supportModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="glass-panel p-6 md:p-8 max-w-md w-full text-center relative border-t-4 border-t-[#D92638]">
+      <button onclick="RMV_App.hideModal('supportModal')" class="absolute top-4 right-4 text-[#050505] hover:text-[#D92638] text-2xl font-bold cursor-pointer">×</button>
+      <h2 class="text-2xl font-black text-[#050505] mb-1 uppercase tracking-wider">Support Creator Vault</h2>
+      <p class="text-[#334155] text-xs mb-5">Voluntary support options for continuous free digital tools.</p>
+      <div class="flex flex-col gap-2.5 mb-4 text-xs font-bold">
+        <a id="supportKofiLink" href="https://ko-fi.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl text-white bg-[#0284C7] block border border-[#050505]">Support on Ko-Fi</a>
+        <a id="supportBmcLink" href="https://buymeacoffee.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl text-[#050505] bg-[#FFD700] block border border-[#050505]">Buy Me a Coffee</a>
+        <a id="supportUpiLink" href="tez://upi/pay?pa=rmvgroupsworld%40oksbi&amp;pn=Ramesh%20Mewalal%20Vishwakarma&amp;cu=INR" class="py-3 px-4 rounded-xl text-[#050505] bg-[#FFF8DC] block border border-[#050505]">Tip via UPI</a>
+      </div>
+      <div class="bg-[#FFF8DC] p-3.5 rounded-xl border border-[#050505]/30 text-left text-[11px] leading-relaxed text-[#050505] mb-4">
+        <p class="font-bold mb-1 uppercase tracking-wider text-center border-b border-black/15 pb-1">Settlement Details</p>
+        <p class="mt-1">Acct: <strong id="supportAcctText" class="select-all">10153494535</strong> | IFSC: <strong id="supportIfscText" class="select-all">SBIN0000551</strong></p>
+        <p class="mt-1">UPI ID: <strong id="supportUpiText" class="font-mono select-all">rmvgroupsworld@oksbi</strong></p>
+      </div>
+      <button onclick="RMV_App.triggerSupportWhatsApp()" class="bg-[#16A34A] text-white font-black w-full py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer border border-[#050505]">Message on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: REPOSITORY INDEXER -->
+  <div id="indexerModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="glass-panel p-6 md:p-8 max-w-lg w-full relative border-t-4 border-t-[#0091EA]">
+      <button onclick="RMV_App.hideModal('indexerModal')" class="absolute top-4 right-4 text-[#050505] hover:text-[#D92638] text-2xl font-bold cursor-pointer">×</button>
+      <h2 class="text-2xl font-black text-[#050505] mb-1 uppercase tracking-wider">Repository Indexer</h2>
+      <p class="text-[#334155] text-xs mb-4">Upload an existing index.html to append this tool or compile a new master index.</p>
+      <div class="bg-[#FFF8DC] rounded-xl p-4 border border-[#050505]/30 mb-4">
+        <label class="block text-xs font-bold text-[#050505] mb-2">1. Upload Existing index.html (Optional)</label>
+        <input type="file" id="oldIndexFile" accept=".html,text/html" class="apex-input text-xs mb-1">
+      </div>
+      <div class="bg-[#FFF8DC] rounded-xl p-4 border border-[#050505]/30 mb-4">
+        <label class="block text-xs font-bold text-[#050505] mb-2">2. New Tool Link Insertion</label>
+        <input type="text" id="newToolName" class="apex-input mb-3 text-xs" placeholder="Tool Display Name">
+        <input type="text" id="newToolLink" class="apex-input text-xs" placeholder="Relative Path (e.g. tool-asset.html)">
+      </div>
+      <button onclick="RMV_App.generateMasterIndex()" class="bg-[#0091EA] text-white font-black w-full py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer border border-[#050505]">Compile &amp; Download index.html</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: VOLUNTARY INQUIRY, CONSULTING DESK & LOCAL CRM -->
+  <div id="leadModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="glass-panel p-6 md:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative border-t-4 border-t-[#FFD700]">
+      <button onclick="RMV_App.hideModal('leadModal')" class="absolute top-4 right-5 text-[#050505] hover:text-[#D92638] text-3xl font-bold cursor-pointer">×</button>
+      <h2 class="text-2xl font-black text-[#050505] mb-1 uppercase tracking-wider">Consulting &amp; Lead Capture Desk</h2>
+      <p class="text-[#334155] text-xs mb-3">Voluntary inquiry desk for <strong id="leadModalBrandName">RMV APEX GROUP ™</strong>. Desk Email: <a id="leadModalEmailLink" href="mailto:rmvapexconsulting@gmail.com" class="font-bold underline text-[#050505]">rmvapexconsulting@gmail.com</a></p>
+      <div class="flex flex-wrap gap-2 text-[11px] font-bold mb-4">
+        <a id="gformDialogLink" href="https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="bg-[#FFF8DC] border border-[#050505] px-2.5 py-1.5 rounded-lg text-[#050505]">Google Form (Dialog)</a>
+        <a id="gformHeaderLink" href="https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="bg-[#FFF8DC] border border-[#050505] px-2.5 py-1.5 rounded-lg text-[#050505]">Google Form (Header)</a>
+        <a id="gformEditorLink" href="https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="bg-[#FFF8DC] border border-[#050505] px-2.5 py-1.5 rounded-lg text-[#050505]">Google Form (Publish-Editor)</a>
+        <button onclick="RMV_LeadEngine.exportLeadsCSV()" class="bg-[#00894B] text-white border border-[#050505] px-2.5 py-1.5 rounded-lg cursor-pointer">Export Local CRM (.CSV)</button>
+      </div>
+      <textarea id="leadReq" class="apex-input h-24 mb-3 text-xs leading-relaxed" placeholder="Describe your software requirement or custom build..."></textarea>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+        <input type="text" id="leadName" class="apex-input text-xs" placeholder="Full Legal Name">
+        <input type="email" id="leadEmail" class="apex-input text-xs" placeholder="Business Email">
+        <input type="text" id="leadAddress" class="apex-input text-xs" placeholder="Address / City / Company">
+        <input type="tel" id="leadPhone" class="apex-input text-xs" placeholder="WhatsApp Number (with Country Code)">
+      </div>
+      <label class="flex items-start gap-2 text-[11px] text-[#1E293B] mb-4 cursor-pointer">
+        <input type="checkbox" id="leadConsentCheckbox" class="mt-0.5">
+        <span>I voluntarily consent to submit these details for inquiry follow-up under DPDP Act 2023 / GDPR principles.</span>
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button onclick="RMV_App.submitLeadForm('whatsapp')" class="bg-[#16A34A] text-white font-black w-full py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer border border-[#050505]">Submit via WhatsApp + CRM ➔</button>
+        <button onclick="RMV_App.submitLeadForm('email')" class="bg-[#FFD700] text-[#050505] font-black w-full py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer border border-[#050505]">Submit via Email + CRM ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: MASTER 2-MINUTE RETENTION MODAL (7 STACKED BUTTONS) -->
+  <div id="systemRetentionModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="dark-vault-card p-6 max-w-sm w-full text-center relative">
+      <button onclick="RMV_App.hideModal('systemRetentionModal')" class="absolute top-3 right-4 text-gray-300 hover:text-white text-2xl font-bold cursor-pointer">×</button>
+      <h2 class="text-lg font-black text-[#FF9800] mb-2">System Notification</h2>
+      <p class="text-xs text-[#E2E8F0] mb-5 leading-relaxed">You have utilized this deployment for over 2 minutes. Explore our premium tools and support channels below.</p>
+      <div class="flex flex-col gap-2 text-xs font-bold">
+        <a id="retWaLink" href="https://wa.me/918652025006" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-[#16C64F] text-white block">WhatsApp Direct</a>
+        <a id="retUpiLink" href="tez://upi/pay?pa=rmvgroupsworld%40oksbi&amp;pn=Ramesh%20Mewalal%20Vishwakarma&amp;cu=INR" onclick="RMV_App.hideModal('systemRetentionModal'); RMV_App.showModal('supportModal');" class="w-full py-2.5 px-3 rounded-xl bg-[#050505] text-white border border-[#334155] block">Google Pay / UPI</a>
+        <button onclick="RMV_App.hideModal('systemRetentionModal'); RMV_App.showModal('pricingModal');" class="w-full py-2.5 px-3 rounded-xl bg-[#FF9800] text-[#050505] cursor-pointer">Price Matrix</button>
+        <a id="retBmcLink" href="https://buymeacoffee.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-[#FFD600] text-[#050505] block">Buy Me A Coffee</a>
+        <a id="retKofiLink" href="https://ko-fi.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-[#FF5252] text-white block">Ko-fi</a>
+        <button onclick="RMV_App.hideModal('systemRetentionModal'); RMV_App.openGoogleFormDirectly();" class="w-full py-2.5 px-3 rounded-xl bg-[#0091EA] text-white cursor-pointer">Contact Form</button>
+        <button onclick="RMV_App.hideModal('systemRetentionModal')" class="w-full py-2.5 px-3 rounded-xl bg-[#E53935] text-white cursor-pointer">Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISMISSIBLE SMART STICKY CONVERSION BAR -->
+  <div id="rmvSmartStickyBar">
+    <div class="text-[11px] font-bold"><span class="text-[#00E5FF]" id="stickyBrandLabel">RMV APEX GROUP ™</span> — Free Offline QR Studio • Zero Sign-Up</div>
+    <div class="flex items-center gap-1.5 text-[11px] font-bold">
+      <button onclick="RMV_DownloadEngine.exportStandaloneHTML('QR_Studio')" class="bg-[#00E5FF] text-[#0A0A1A] px-2.5 py-1 rounded-lg cursor-pointer">Save Offline</button>
+      <button onclick="RMV_App.showModal('pricingModal')" class="bg-[#FFD700] text-[#050505] px-2.5 py-1 rounded-lg cursor-pointer">15 Tiers</button>
+      <button onclick="RMV_App.triggerSupportWhatsApp()" class="bg-[#16A34A] text-white px-2.5 py-1 rounded-lg cursor-pointer">WhatsApp</button>
+      <button onclick="document.getElementById('rmvSmartStickyBar').style.display='none'" class="bg-slate-700 text-white px-2 py-1 rounded-lg cursor-pointer" title="Dismiss Bar">×</button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div class="floating-widget-container no-print">
+    <button onclick="RMV_App.triggerSupportWhatsApp()" class="float-btn btn-wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+    <button onclick="RMV_App.showModal('supportModal')" class="float-btn btn-support" title="Support Creator Vault"><i class="fa-solid fa-heart"></i></button>
+  </div>
+
+  <!-- Pure Legacy-Safe ES5 JavaScript Runtime Engine -->
+  <script>
+    // 1. DUAL HORIZONTAL TIME BOX ENGINE
+    function updateDualHorizontalClock() {
+      var visitorEl = document.getElementById('visitorTimeLive');
+      var indiaEl = document.getElementById('indiaTimeLive');
+      if (!visitorEl || !indiaEl) return;
+      var now = new Date(), localStr = "", tzName = "Local Device Time", istStr = "";
+      try {
+        tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Time";
+        localStr = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
+      } catch (eLocal) { localStr = now.toLocaleTimeString(); }
+      try {
+        istStr = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
+      } catch (eIst) {
+        var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+        istStr = new Date(utcMs + (3600000 * 5.5)).toUTCString().replace('GMT', 'IST');
+      }
+      visitorEl.innerText = localStr + " (" + tzName + ")";
+      indiaEl.innerText = istStr + " • IST (Asia/Kolkata)";
+    }
+    setInterval(updateDualHorizontalClock, 1000);
+    updateDualHorizontalClock();
+
+    /* APPENDIX BETA: AUTONOMOUS DOWNLOAD ENGINE */
+    var RMV_DownloadEngine = {
+      getCleanBrandPrefix: function() {
+        var raw = (window.OMNI_CLIENT_CONFIG && OMNI_CLIENT_CONFIG.identity && OMNI_CLIENT_CONFIG.identity.brandName) || "RMV APEX GROUP ™";
+        return raw.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "RMV_APEX";
+      },
+      exportStandaloneHTML: function(customFileName) {
+        try {
+          var fullDocContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          this.downloadBlob(fullDocContent, "text/html;charset=utf-8", this.getCleanBrandPrefix() + "_" + (customFileName || "QR_Studio") + "_" + Date.now() + ".html");
+          if (typeof RMV_App !== "undefined" && RMV_App.showToast) RMV_App.showToast("Standalone HTML application downloaded.");
+        } catch (err) {}
+      },
+      exportDatasetCSV: function(headerArray, dataRows, customFileName) {
+        try {
+          var csvContent = RMV_QualitySuite.buildSafeCsv(headerArray, dataRows, true);
+          this.downloadBlob(csvContent, "text/csv;charset=utf-8;", this.getCleanBrandPrefix() + "_" + (customFileName || "Export") + "_" + Date.now() + ".csv");
+          if (typeof RMV_App !== "undefined" && RMV_App.showToast) RMV_App.showToast("Structured CSV dataset exported (UTF-8 BOM safe).");
+        } catch (err) {}
+      },
+      downloadBlob: function(content, mime, filename) {
+        var blob = (content instanceof Blob) ? content : new Blob([content], { type: mime });
+        var url = window.URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.style.display = "none"; a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function() { window.URL.revokeObjectURL(url); }, 1000);
+      }
+    };
+    window.RMV_DownloadEngine = RMV_DownloadEngine;
+
+    /* APPENDIX GAMMA: MASTER OMNI-CLIENT CONFIG VAULT (LOCKED TO RMV APEX GROUP™) */
+    var OMNI_CLIENT_CONFIG = {
+      whiteLabelAllowed: false,
+      identity: {
+        brandName: "RMV APEX GROUP ™",
+        marketplaceBrand: "RMV APEX GROUP MARKETPLACE ™",
+        brandTagline: "Discover • Explore • Learn • Grow • Innovation • Enterprise • Excellence.",
+        proprietorName: "RAMESH MEWALAL VISHWAKARMA 🚩",
+        executiveTitle: "PROPRIETOR & SUPREME ADMINISTRATOR",
+        corporateOffice: "Shop No. 01, Kenny House, Plot No. 79, Lady Fatima Road, Opposite Mayfair Green, Poisar, Kandivali West, Mumbai – 400067, Maharashtra, India.",
+        credentialsLine: "MahaRERA: A51900040703 • UDYAM: UDYAM-MH-18-0416132 • Trade ID: FMBDPA099",
+        masterEmail: "rmvapexgroup@gmail.com, rpsav1974@gmail.com",
+        consultingEmail: "rmvapexconsulting@gmail.com",
+        secondaryEmail: "rmvapexgroupfitness@gmail.com",
+        directWhatsApp: "+91 8652025006",
+        whatsAppRawDigits: "918652025006",
+        primaryPortalUrl: "https://ramesh27952.wcard.me",
+        mainWebsiteUrl: "https://rmvapexgroup.blogspot.com/",
+        marketplaceUrl: "https://rmvapexgroupmarketplaces.blogspot.com/",
+        kofiUrl: "https://ko-fi.com/rameshmewalalvishwakarma",
+        buyMeACoffeeUrl: "https://buymeacoffee.com/rameshmewalalvishwakarma"
+      },
+      forms: {
+        dialogUrl: "https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=dialog",
+        headerUrl: "https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=header",
+        editorUrl: "https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=publish-editor"
+      },
+      settlement: {
+        baseCurrencySymbol: "₹", baseCurrencyCode: "INR",
+        bankName: "State Bank of India (SBI)",
+        branchLocation: "Borivali West Branch, SV Road, Kora Kendra, Mumbai, Maharashtra, India",
+        accountNumber: "10153494535", ifscCode: "SBIN0000551",
+        accountHolderName: "Ramesh Mewalal Vishwakarma",
+        upiIdentifier: "rmvgroupsworld@oksbi",
+        gpayDeepLinkSchema: "tez://upi/pay?pa=rmvgroupsworld%40oksbi&pn=Ramesh%20Mewalal%20Vishwakarma&cu=INR"
+      },
+      theme: { primaryHex: "#FFD700", secondaryHex: "#F57F17", auroraBgHex: "#0A0A1A", auroraCyanHex: "#00E5FF", base64Logo: "", base64Banner: "" },
+      telemetry: { enabled: true, measurementIds: ["G-44LK10MTZQ", "G-M0D5RV7EFT", "G-LFT0NRT70J"] },
+      socialLinks: [
+        {id:"ch-01",icon:"🌐",name:"RMV APEX GROUP ™ Main Website",url:"https://rmvapexgroup.blogspot.com/",category:"Websites & Desks"},
+        {id:"ch-02",icon:"🛒",name:"RMV APEX GROUP MARKETPLACE ™ Main Website",url:"https://rmvapexgroupmarketplaces.blogspot.com/",category:"Websites & Desks"},
+        {id:"ch-03",icon:"🔗",name:"RMV APEX GROUP™ Official Bio-Link",url:"https://rmvapexgroup.blogspot.com/p/rmv-apex-group-bio-link.html",category:"Websites & Desks"},
+        {id:"ch-04",icon:"🏷️",name:"RMV APEX GROUP MARKETPLACE™ Bio-Link",url:"https://rmvapexgroupmarketplaces.blogspot.com/p/rmv-apexgroup-marketplace-bio-link.html",category:"Websites & Desks"},
+        {id:"ch-05",icon:"📑",name:"RMV APEX GROUP™ Blog Directory",url:"https://rmvapexgroup.blogspot.com/p/blog-post-section.html?m=0",category:"Websites & Desks"},
+        {id:"ch-06",icon:"📰",name:"RMV APEX GROUP MARKETPLACE™ Blog List",url:"https://rmvapexgroupmarketplaces.blogspot.com/p/blog-postlist.html?m=1",category:"Websites & Desks"},
+        {id:"ch-07",icon:"💼",name:"RMV APEX GROUP™ Business Advisory Desk",url:"https://rmvapexgroup.blogspot.com/p/business-advisorysupport-desk.html",category:"Websites & Desks"},
+        {id:"ch-08",icon:"🏢",name:"RMV APEX GROUP MARKETPLACE™ Advisory Desk",url:"https://rmvapexgroupmarketplaces.blogspot.com/p/businessadvisory-support-desk.html",category:"Websites & Desks"},
+        {id:"ch-09",icon:"🎧",name:"Marketplace Inquiries & Customer Support",url:"https://rmvapexgroupmarketplaces.blogspot.com/p/marketplace-enquiries-customer-support.html",category:"Websites & Desks"},
+        {id:"ch-10",icon:"📇",name:"Founder Digital Business Card",url:"https://ramesh27952.wcard.me",category:"Websites & Desks"},
+        {id:"ch-11",icon:"📝",name:"Inquiry Google Form (Dialog)",url:"https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=dialog",category:"Websites & Desks"},
+        {id:"ch-12",icon:"📋",name:"Inquiry Google Form (Header)",url:"https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=header",category:"Websites & Desks"},
+        {id:"ch-13",icon:"🖋️",name:"Inquiry Google Form (Publish-Editor)",url:"https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=publish-editor",category:"Websites & Desks"},
+        {id:"ch-14",icon:"📞",name:"WhatsApp Direct Support",url:"https://wa.me/918652025006",category:"Messaging & VIP"},
+        {id:"ch-15",icon:"🛍️",name:"WhatsApp Commercial Catalogue",url:"https://wa.me/c/918652025006",category:"Messaging & VIP"},
+        {id:"ch-16",icon:"📢",name:"WhatsApp Official Channel",url:"https://whatsapp.com/channel/0029Vb77sCJLikg2rvaE9M05",category:"Messaging & VIP"},
+        {id:"ch-17",icon:"💬",name:"Facebook Messenger (Direct)",url:"https://m.me/rmvapexgroups",category:"Messaging & VIP"},
+        {id:"ch-18",icon:"👥",name:"RMV APEX Community (Messenger)",url:"https://m.me/cm/0LGWr-21-wDAMdMJ/?send_source=cm%3Acopy_invite_link",category:"Messaging & VIP"},
+        {id:"ch-19",icon:"🤝",name:"Marketplace Community (Messenger)",url:"https://m.me/cm/GO6I_HkXTZPEnIc-/?send_source=cm%3Acopy_invite_link",category:"Messaging & VIP"},
+        {id:"ch-20",icon:"✈️",name:"Telegram Free Community",url:"https://t.me/RMVApexGroupFreeCommunity",category:"Messaging & VIP"},
+        {id:"ch-21",icon:"📣",name:"Telegram Public Channel",url:"https://t.me/RMVApexGroupPublicChannel",category:"Messaging & VIP"},
+        {id:"ch-22",icon:"👤",name:"LinkedIn Founder Profile",url:"https://linkedin.com/in/rmvapexgroup",category:"Social & Media"},
+        {id:"ch-23",icon:"🏛️",name:"LinkedIn Corporate Page",url:"https://linkedin.com/company/rmvapexgroup",category:"Social & Media"},
+        {id:"ch-24",icon:"🏬",name:"LinkedIn Marketplace Page",url:"https://linkedin.com/company/rmvapexgroupmarketplace",category:"Social & Media"},
+        {id:"ch-25",icon:"📘",name:"Facebook Business Page",url:"https://facebook.com/share/1BtaBcs6f4",category:"Social & Media"},
+        {id:"ch-26",icon:"👤",name:"Facebook Profile Hub",url:"https://facebook.com/share/1ApGn3EFA6",category:"Social & Media"},
+        {id:"ch-27",icon:"📸",name:"Instagram Official",url:"https://instagram.com/rmvapexgroups",category:"Social & Media"},
+        {id:"ch-28",icon:"🐦",name:"X (Twitter) Broadcast",url:"https://x.com/rmvapexgroup",category:"Social & Media"},
+        {id:"ch-29",icon:"▶️",name:"YouTube Official Channel",url:"https://youtube.com/@rmvapexgroup",category:"Social & Media"},
+        {id:"ch-30",icon:"🌲",name:"Linktree Directory",url:"https://linktr.ee/rmvapexgroup",category:"Social & Media"},
+        {id:"ch-31",icon:"🌤️",name:"Bluesky Social",url:"https://bsky.app/profile/rmvapexgroup.bsky.social",category:"Social & Media"},
+        {id:"ch-32",icon:"❓",name:"Quora Knowledge Syndicate",url:"https://quora.com/profile/RMV-Apex-Group",category:"Social & Media"},
+        {id:"ch-33",icon:"✍️",name:"Medium Publications Wire",url:"https://medium.com/@rmvapexgroup",category:"Social & Media"},
+        {id:"ch-34",icon:"💻",name:"GitHub Public Code Repository",url:"https://github.com/rmvapexgroups/rmvapexgroup",category:"Cloud & Creator Vaults"},
+        {id:"ch-35",icon:"🔺",name:"Vercel Digital Tools Cloud Hub",url:"https://rmvapexgroupmarketplace.vercel.app/",category:"Cloud & Creator Vaults"},
+        {id:"ch-36",icon:"⚡",name:"Vercel Bio-Link Deployment",url:"https://rmvapexgroupmarketplace.vercel.app/bio-link-hub.html",category:"Cloud & Creator Vaults"},
+        {id:"ch-37",icon:"🌐",name:"Netlify Public Repository",url:"https://rmvapexgroupmarketplace.netlify.app/",category:"Cloud & Creator Vaults"},
+        {id:"ch-38",icon:"☁️",name:"Cloudflare Edge Deployment",url:"https://rmvapexgroupmarketplace.rmvapexgroupmarketplace.workers.dev/",category:"Cloud & Creator Vaults"},
+        {id:"ch-39",icon:"🚀",name:"Render Public Engine",url:"https://rmvapexgroupmarketplace.onrender.com/",category:"Cloud & Creator Vaults"},
+        {id:"ch-40",icon:"☕",name:"Buy Me a Coffee Creator Vault",url:"https://buymeacoffee.com/rameshmewalalvishwakarma",category:"Cloud & Creator Vaults"},
+        {id:"ch-41",icon:"❤️",name:"Ko-fi Sovereign Creator Vault",url:"https://ko-fi.com/rameshmewalalvishwakarma",category:"Cloud & Creator Vaults"}
+      ],
+      refreshDerivedUpi: function() {
+        this.settlement.gpayDeepLinkSchema = "tez://upi/pay?pa=" + encodeURIComponent(this.settlement.upiIdentifier) + "&pn=" + encodeURIComponent(this.settlement.accountHolderName) + "&cu=INR";
+      }
+    };
+    window.OMNI_CLIENT_CONFIG = OMNI_CLIENT_CONFIG;
+
+    /* APPENDIX DELTA: LOCAL LEAD CRM ENGINE */
+    var RMV_LeadEngine = {
+      STORAGE_KEY: "rmv_local_leads_crm",
+      saveToLocalCRM: function(record) {
+        try {
+          var list = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || "[]");
+          list.unshift(record);
+          if (list.length > 250) list = list.slice(0, 250);
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      },
+      transmitInquiry: function(name, email, address, phone, requirement, channel, callback) {
+        var cfg = OMNI_CLIENT_CONFIG.identity, ts = new Date().toISOString();
+        this.saveToLocalCRM({ timestamp: ts, brand: cfg.brandName, name: name, email: email, phone: phone, address: address || "N/A", requirement: requirement, channel: channel || "whatsapp", dpdpConsent: "YES" });
+        var msg = "👑 " + cfg.brandName + " Inquiry (" + ts + ")\nName: " + name + "\nEmail: " + email + "\nPhone: " + phone + "\nAddress: " + (address || "N/A") + "\nRequirement: " + requirement;
+        if (channel === "email") {
+          window.location.href = "mailto:" + encodeURIComponent(cfg.consultingEmail) + "?subject=" + encodeURIComponent(cfg.brandName + " Inquiry") + "&body=" + encodeURIComponent(msg);
+        } else {
+          window.open("https://wa.me/" + cfg.whatsAppRawDigits + "?text=" + encodeURIComponent(msg), "_blank");
+        }
+        if (typeof callback === "function") callback(true);
+      },
+      exportLeadsCSV: function() {
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || "[]"); } catch (e) {}
+        if (!list.length) { RMV_App.showToast("No local leads captured yet.", "danger"); return; }
+        var headers = ["Timestamp", "Brand", "Name", "Email", "Phone", "Address", "Requirement", "Channel", "DPDP_Consent"];
+        var rows = list.map(function(r) { return [r.timestamp, r.brand, r.name, r.email, r.phone, r.address, r.requirement, r.channel, r.dpdpConsent]; });
+        RMV_DownloadEngine.exportDatasetCSV(headers, rows, "Local_Leads_CRM");
+      }
+    };
+    window.RMV_LeadEngine = RMV_LeadEngine;
+
+    /* APPENDIX EPSILON: MASTER APPLICATION CONTROLLER */
+    var RMV_App = {
+      ecosystem: OMNI_CLIENT_CONFIG.socialLinks,
+      tiers: [
+        { id: 1, name: "Basic Utility SaaS Suite — Starter", inr: "₹1,499+", fx: "$16.13+ • €14.89+ • £12.37+ • AED 59.23+" },
+        { id: 2, name: "Spirituality & Life Wisdom Assets", inr: "₹2,499 – ₹15,000", fx: "$26.89–$161.43 • €24.83–€149.04" },
+        { id: 3, name: "Health & Well-being Frameworks", inr: "₹2,999 – ₹25,000", fx: "$32.28–$269.05 • €29.80–€248.40" },
+        { id: 4, name: "Relationship & Family Dynamics", inr: "₹2,499 – ₹15,000", fx: "$26.89–$161.43 • €24.83–€149.04" },
+        { id: 5, name: "Compliance & Tax Architecture", inr: "₹2,499 – ₹15,000", fx: "$26.89–$161.43 • €24.83–€149.04" },
+        { id: 6, name: "Finance, Investment & Real Estate Pro", inr: "₹4,999 – ₹50,000+", fx: "$53.80–$538.10+ • €49.67–€496.81+" },
+        { id: 7, name: "Business, Franchise & Startup Advisory", inr: "₹4,999 – ₹75,000+", fx: "$53.80–$807.15+ • €49.67–€745.21+" },
+        { id: 8, name: "Digital, SEO & E-commerce Deployments", inr: "₹7,500 – ₹1,00,000+", fx: "$80.72–$1,076.20+ • €74.52–€993.61+" },
+        { id: 9, name: "Advanced Knowledge & Creative Training", inr: "₹2,999 – ₹35,000", fx: "$32.28–$376.67 • €29.80–€347.76" },
+        { id: 10, name: "Premium Marketplace Subscription", inr: "₹999 / mo", fx: "$10.75+/mo • €9.93+/mo • AED 39.47+/mo" },
+        { id: 11, name: "Elite Marketplace Lifetime Access", inr: "₹49,999+", fx: "$538.09+ • €496.80+ • AED 1,975.58+" },
+        { id: 12, name: "Proprietary Software & Licensing", inr: "₹4,999 – ₹4,99,999+", fx: "$53.80–$5,380.99+ • €49.67–€4,968.05+" },
+        { id: 13, name: "Custom Web Application Architecture", inr: "₹75,000 – ₹5,00,000+", fx: "$807.15–$5,381.00+ • €745.21–€4,968.06+" },
+        { id: 14, name: "Supreme Enterprise Custom Solutions", inr: "₹5,00,000 – ₹25,00,000+", fx: "$5,381–$26,905+ • €4,968–€24,840+" },
+        { id: 15, name: "Elite Infrastructure Maintenance", inr: "₹15,000 – ₹75,000 / mo", fx: "$161.43–$807.15/mo • AED 592–2,963/mo" }
+      ],
+      init: function() {
+        this.renderEcosystem();
+        this.renderPricingMatrix();
+        if (window.RMV_RetentionEngine) RMV_RetentionEngine.initAllRetentions();
+      },
+      triggerLead: function(ctx) {
+        var el = document.getElementById('leadReq');
+        if (el && ctx) el.value = "Inquiry Regarding: " + ctx + "\n";
+        this.showModal('leadModal');
+      },
+      generateMasterIndex: function() {
+        var name = (document.getElementById('newToolName').value || "").trim();
+        var link = (document.getElementById('newToolLink').value || "").trim();
+        var fileIn = document.getElementById('oldIndexFile'), self = this;
+        if (!name || !link) { this.showToast('Enter both Tool Display Name and Relative Path.', 'danger'); return; }
+        var entry = '\n<div style="margin:10px 0;padding:14px;background:#FFFDF7;border:1.5px solid #050505;border-radius:12px;"><a href="' + RMV_EnterpriseGuard.sanitizeText(link) + '" style="font-weight:800;color:#050505;text-decoration:none;">👑 ' + RMV_EnterpriseGuard.sanitizeText(name) + ' ➔</a></div>\n';
+        if (fileIn && fileIn.files && fileIn.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function(e) {
+            var src = e.target.result;
+            RMV_DownloadEngine.downloadBlob(src.indexOf("</body>") !== -1 ? src.replace("</body>", entry + "</body>") : (src + entry), "text/html;charset=utf-8", "index.html");
+            self.showToast('Updated index.html downloaded!');
+          };
+          reader.readAsText(fileIn.files[0]);
+        } else {
+          RMV_DownloadEngine.downloadBlob('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>RMV Digital Tools Hub</title></head><body style="font-family:sans-serif;background:#FFD700;padding:24px;"><h1>👑 RMV APEX GROUP ™ Tools Repository</h1>' + entry + '</body></html>', "text/html;charset=utf-8", "index.html");
+          this.showToast('New index.html downloaded!');
+        }
+      },
+      purgeLocalStorage: function() {
+        try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+        if (window.RMV_AuroraEngine) { RMV_AuroraEngine.renderSavedSlots(); RMV_AuroraEngine.updateLocalSpaceMeter(); }
+        if (window.QR_Studio) QR_Studio.renderLibrary();
+        this.showToast('All local cache wiped cleanly.', 'danger');
+      },
+      submitFeatureRequest: function() {
+        var el = document.getElementById('featureReqInput'), idea = el ? el.value.trim() : "";
+        if (!idea) { this.showToast('Type a tool idea first.', 'danger'); return; }
+        RMV_LeadEngine.saveToLocalCRM({ timestamp: new Date().toISOString(), brand: OMNI_CLIENT_CONFIG.identity.brandName, name: "Visitor", email: "N/A", phone: "N/A", address: "Feature Terminal", requirement: idea, channel: "feature_terminal", dpdpConsent: "VOLUNTARY" });
+        window.open("https://wa.me/" + OMNI_CLIENT_CONFIG.identity.whatsAppRawDigits + "?text=" + encodeURIComponent("💡 Feature Request: " + idea), "_blank");
+        el.value = "";
+        this.showToast('Feature request logged in CRM & opened in WhatsApp!');
+      },
+      clearWorkspace: function() {
+        var inp = document.getElementById('userInputField'), out = document.getElementById('resultOutputBox');
+        if (inp) inp.value = '';
+        if (out) out.innerText = 'Workspace cleared cleanly. Local Vault slots preserved.';
+        this.showToast('Active workspace cleared.');
+      },
+      findAndReplaceOutput: function() {
+        var f = document.getElementById('findTextInput').value, r = document.getElementById('replaceTextInput').value, out = document.getElementById('resultOutputBox');
+        if (!out || !f) { this.showToast('Enter text to find.', 'danger'); return; }
+        var parts = out.innerText.split(f);
+        out.innerText = parts.join(r);
+        this.showToast('Replaced ' + (parts.length - 1) + ' instance(s).');
+      },
+      startVoiceInput: function() {
+        var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) { this.showToast('Speech Recognition unavailable in this browser.', 'danger'); return; }
+        var rec = new SpeechRec(), self = this; rec.lang = 'en-IN';
+        rec.onresult = function(evt) {
+          var text = evt.results[0][0].transcript;
+          var inp = document.getElementById('userInputField');
+          if (inp) { inp.value = text; QR_Studio.generateLive(); }
+          self.showToast('Voice captured.');
+        };
+        rec.start(); this.showToast('Listening (en-IN)...');
+      },
+      speakOutput: function() {
+        if (!window.speechSynthesis) { this.showToast('Text-to-speech unavailable.', 'danger'); return; }
+        var out = document.getElementById('resultOutputBox'); if (!out || !out.innerText) return;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(out.innerText.slice(0, 400)));
+      },
+      saveTextFormat: function(ext) {
+        var text = (document.getElementById('userInputField') || {}).value || (document.getElementById('resultOutputBox') || {}).innerText || "";
+        RMV_AuroraEngine.saveDirectToComputer(text, RMV_DownloadEngine.getCleanBrandPrefix() + '_QR_Payload_' + Date.now() + '.' + ext, 'text/plain;charset=utf-8');
+        this.showToast('Saved .' + ext.toUpperCase());
+      },
+      exportVcfContact: function() {
+        var id = OMNI_CLIENT_CONFIG.identity;
+        var vcf = 'BEGIN:VCARD\nVERSION:3.0\nFN:' + id.proprietorName + '\nORG:' + id.brandName + '\nTEL:' + id.directWhatsApp + '\nEMAIL:' + id.consultingEmail + '\nURL:' + id.primaryPortalUrl + '\nEND:VCARD';
+        RMV_DownloadEngine.downloadBlob(vcf, 'text/vcard', 'RMV_APEX_GROUP_Contact.vcf');
+        this.showToast('Saved .VCF Contact Card.');
+      },
+      showModal: function(id) { var el = document.getElementById(id); if (el) el.classList.add('active'); },
+      hideModal: function(id) { var el = document.getElementById(id); if (el) el.classList.remove('active'); },
+      showToast: function(msg, type) {
+        var c = document.getElementById('toast-container'); if (!c) return;
+        var t = document.createElement('div');
+        t.className = 'toast' + (type === 'danger' ? ' toast-danger' : '');
+        t.innerText = msg; c.appendChild(t);
+        if (window.RMV_QualitySuite) RMV_QualitySuite.announce(msg);
+        setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 3800);
+      },
+      switchTab: function(tabId) {
+        var tabs = ['view-dossier', 'view-ecosystem'];
+        for (var i = 0; i < tabs.length; i++) { var el = document.getElementById(tabs[i]); if (el) el.classList.remove('active'); }
+        var target = document.getElementById(tabId); if (target) target.classList.add('active');
+      },
+      renderEcosystem: function() {
+        var grid = document.getElementById('ecosystemGrid'); if (!grid) return;
+        var list = OMNI_CLIENT_CONFIG.socialLinks || [], html = '';
+        for (var i = 0; i < list.length; i++) {
+          var e = list[i];
+          html += '<div class="glass-panel p-4 flex items-center justify-between hover:bg-[#FFD700] transition"><a href="' + RMV_EnterpriseGuard.sanitizeText(e.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 w-full"><span class="text-2xl">' + e.icon + '</span><span class="flex flex-col"><span class="text-[10px] font-mono uppercase opacity-70">' + RMV_EnterpriseGuard.sanitizeText(e.category) + '</span><span class="text-xs font-bold">' + (i + 1) + '. ' + RMV_EnterpriseGuard.sanitizeText(e.name) + '</span></span></a></div>';
+        }
+        grid.innerHTML = html;
+      },
+      renderPricingMatrix: function() {
+        var grid = document.getElementById('priceTierGrid'); if (!grid) return;
+        var html = '';
+        for (var i = 0; i < this.tiers.length; i++) {
+          var t = this.tiers[i];
+          html += '<div class="glass-panel p-4 flex flex-col justify-between"><div><h4 class="font-bold text-xs uppercase text-[#B45309] mb-1">Tier ' + t.id + '</h4><h3 class="font-extrabold text-sm mb-2">' + t.name + '</h3><div class="text-base font-black text-[#050505]">' + t.inr + '</div><div class="text-[10px] text-[#334155] mb-3">' + t.fx + '</div></div><button onclick="RMV_App.initiateCheckout(' + t.id + ')" class="bg-[#FFD700] border border-[#050505] text-xs font-bold py-2 rounded-xl cursor-pointer">Payment Info</button></div>';
+        }
+        grid.innerHTML = html;
+      },
+      initiateCheckout: function(id) {
+        var t = this.tiers[id - 1]; if (!t) return;
+        this.hideModal('pricingModal');
+        document.getElementById('checkoutTargetItem').innerText = "Tier " + t.id + ": " + t.name + " (" + t.inr + ")";
+        OMNI_CLIENT_CONFIG.refreshDerivedUpi();
+        document.getElementById('gpayLink').href = OMNI_CLIENT_CONFIG.settlement.gpayDeepLinkSchema;
+        var self = this;
+        document.getElementById('whatsappConfirmBtn').onclick = function() {
+          window.open("https://wa.me/" + OMNI_CLIENT_CONFIG.identity.whatsAppRawDigits + "?text=" + encodeURIComponent("Inquiry for Tier " + t.id + ": " + t.name + " (" + t.inr + ")"), "_blank");
+          self.hideModal('checkoutModal');
+        };
+        this.showModal('checkoutModal');
+      },
+      openGoogleFormDirectly: function() { this.showModal('leadModal'); },
+      submitLeadForm: function(channel) {
+        var name = document.getElementById('leadName').value.trim(), email = document.getElementById('leadEmail').value.trim();
+        var phone = document.getElementById('leadPhone').value.trim(), address = document.getElementById('leadAddress').value.trim();
+        var req = document.getElementById('leadReq').value.trim(), consent = document.getElementById('leadConsentCheckbox').checked;
+        if (!name || !email || !phone || !req) { this.showToast('Complete all required fields.', 'danger'); return; }
+        if (!consent) { this.showToast('Check DPDP/GDPR voluntary consent.', 'danger'); return; }
+        RMV_LeadEngine.transmitInquiry(name, email, address, phone, req, channel || 'whatsapp');
+        this.showToast('Inquiry logged in Local CRM & routed.');
+        this.hideModal('leadModal');
+      },
+      triggerSupportWhatsApp: function() {
+        window.open("https://wa.me/" + OMNI_CLIENT_CONFIG.identity.whatsAppRawDigits + "?text=" + encodeURIComponent("Hello " + OMNI_CLIENT_CONFIG.identity.brandName + ", inquiring regarding QR Code Studio."), "_blank");
+      }
+    };
+    window.RMV_App = RMV_App;
+
+    /* APPENDIX ZETA: AURORA THEME, 95+ SHARE SHEET & LOCAL SPACE VAULT */
+    var RMV_AuroraEngine = {
+      ALL_SHARE_PLATFORMS: [
+        {num:"01",id:"quick_share",name:"Quick Share",sub:"Nearby Device",icon:"🔄",mode:"native_or_file"},
+        {num:"02",id:"chrome",name:"Chrome",sub:"Browser Tab",icon:"🌐",mode:"copy_with_link"},
+        {num:"03",id:"whatsapp_business",name:"WhatsApp Business",sub:"Chat & Catalog",icon:"💼",url:"https://wa.me/?text={TEXT}"},
+        {num:"04",id:"facebook_feed",name:"Facebook Feed",sub:"News Feed",icon:"📘",url:"https://www.facebook.com/sharer/sharer.php?u={URL}&quote={TEXT}"},
+        {num:"05",id:"facebook_groups",name:"Facebook Groups",sub:"Communities",icon:"👥",url:"https://www.facebook.com/sharer/sharer.php?u={URL}"},
+        {num:"06",id:"adobe_acrobat",name:"Adobe Acrobat",sub:"Print to PDF",icon:"📕",mode:"pdf"},
+        {num:"07",id:"android_read_aloud",name:"Read Aloud",sub:"TTS Reader",icon:"🔊",mode:"tts"},
+        {num:"08",id:"bluesky",name:"Bluesky",sub:"Microblog",icon:"🦋",url:"https://bsky.app/intent/compose?text={TEXT}"},
+        {num:"09",id:"bluetooth",name:"Bluetooth",sub:"P2P Payload",icon:"📶",mode:"file_txt"},
+        {num:"10",id:"chatgpt",name:"ChatGPT",sub:"AI Prompt",icon:"🤖",url:"https://chatgpt.com/?q={TEXT}"},
+        {num:"11",id:"classroom",name:"Classroom",sub:"Google Classroom",icon:"🏫",url:"https://classroom.google.com/share?url={URL}&title={TITLE}"},
+        {num:"12",id:"drive",name:"Google Drive",sub:"Cloud Vault",icon:"🔺",openUrl:"https://drive.google.com/"},
+        {num:"13",id:"gemini",name:"Gemini",sub:"Add to Chat",icon:"✨",openUrl:"https://gemini.google.com/app"},
+        {num:"14",id:"github",name:"GitHub",sub:"Gist / Repo",icon:"🐙",openUrl:"https://gist.github.com/"},
+        {num:"15",id:"gmail",name:"Gmail",sub:"Compose Email",icon:"📧",url:"https://mail.google.com/mail/?view=cm&fs=1&su={TITLE}&body={TEXT}"},
+        {num:"16",id:"keep_notes",name:"Keep Notes",sub:"Google Keep",icon:"💡",openUrl:"https://keep.google.com/"},
+        {num:"17",id:"line",name:"LINE",sub:"LINE Chat",icon:"🟢",url:"https://social-plugins.line.me/lineit/share?url={URL}&text={TEXT}"},
+        {num:"18",id:"linkedin",name:"LinkedIn",sub:"Executive Feed",icon:"🏛️",url:"https://www.linkedin.com/sharing/share-offsite/?url={URL}"},
+        {num:"19",id:"mastodon",name:"Mastodon",sub:"Fediverse",icon:"🐘",url:"https://mastodonshare.com/?text={TEXT}&url={URL}"},
+        {num:"20",id:"messages",name:"Messages (SMS)",sub:"SMS / RCS",icon:"💬",url:"sms:?body={TEXT}"},
+        {num:"21",id:"outlook",name:"Outlook",sub:"Business Mail",icon:"📨",url:"https://outlook.live.com/owa/?path=/mail/action/compose&subject={TITLE}&body={TEXT}"},
+        {num:"22",id:"perplexity",name:"Perplexity",sub:"AI Search",icon:"🧭",url:"https://www.perplexity.ai/search?q={TEXT}"},
+        {num:"23",id:"pinterest",name:"Pinterest",sub:"Visual Pin",icon:"📌",url:"https://pinterest.com/pin/create/button/?url={URL}&description={TEXT}"},
+        {num:"24",id:"reddit",name:"Reddit",sub:"Post Thread",icon:"👽",url:"https://www.reddit.com/submit?url={URL}&title={TITLE}"},
+        {num:"25",id:"teams",name:"MS Teams",sub:"Work Channel",icon:"👥",url:"https://teams.microsoft.com/share?href={URL}&msgText={TEXT}"},
+        {num:"26",id:"telegram",name:"Telegram",sub:"Channel / Group",icon:"✈️",url:"https://t.me/share/url?url={URL}&text={TEXT}"},
+        {num:"27",id:"threads",name:"Threads",sub:"Meta Threads",icon:"🌀",url:"https://www.threads.net/intent/post?text={TEXT}"},
+        {num:"28",id:"translate",name:"Google Translate",sub:"Hindi / Global",icon:"🌐",url:"https://translate.google.com/?sl=auto&tl=hi&text={RAW_OUTPUT}&op=translate"},
+        {num:"29",id:"tumblr",name:"Tumblr",sub:"Microblog",icon:"🖤",url:"https://www.tumblr.com/widgets/share/tool?canonicalUrl={URL}&caption={TEXT}"},
+        {num:"30",id:"whatsapp",name:"WhatsApp",sub:"Instant Share",icon:"🟢",url:"https://wa.me/?text={TEXT}"},
+        {num:"31",id:"x",name:"X (Twitter)",sub:"Post / Thread",icon:"🐦",url:"https://twitter.com/intent/tweet?text={TEXT}"},
+        {num:"32",id:"yahoo_mail",name:"Yahoo Mail",sub:"Compose",icon:"🟣",url:"https://compose.mail.yahoo.com/?subject={TITLE}&body={TEXT}"},
+        {num:"33",id:"blogger",name:"Blogger Embed",sub:"1-Click <iframe>",icon:"</>",mode:"embed"}
+      ],
+      toggleTheme: function() {
+        var on = document.body.classList.toggle('aurora-mode');
+        try { localStorage.setItem('rmv_aurora_mode', on ? '1' : '0'); } catch (e) {}
+        var btn = document.getElementById('auroraThemeBtn');
+        if (btn) btn.innerHTML = on ? '☀️ RMV Gold' : '🌌 Apex Aurora';
+        RMV_App.showToast(on ? '🌌 Apex Aurora Mode Active!' : '☀️ Golden Sunshine Mode Active!');
+      },
+      initThemeAndStorage: function() {
+        try {
+          if (localStorage.getItem('rmv_aurora_mode') === '1') {
+            document.body.classList.add('aurora-mode');
+            var btn = document.getElementById('auroraThemeBtn');
+            if (btn) btn.innerHTML = '☀️ RMV Gold';
+          }
+        } catch (e) {}
+        this.updateLocalSpaceMeter();
+        this.renderSavedSlots();
+        this.renderSharePlatformsGrid('');
+      },
+      updateLocalSpaceMeter: function() {
+        var el = document.getElementById('localSpaceMeter'); if (!el) return;
+        var lsBytes = 0;
+        try { for (var k in localStorage) { if (localStorage.hasOwnProperty(k)) lsBytes += ((localStorage[k].length + k.length) * 2); } } catch (e) {}
+        el.innerText = '💾 Local Vault Used: ' + (lsBytes / 1024).toFixed(2) + ' KB / 5,120 KB';
+      },
+      saveToLocalSlot: function() {
+        var tEl = document.getElementById('vaultSlotName');
+        var name = (tEl && tEl.value.trim()) ? tEl.value.trim() : ('QR ' + new Date().toLocaleTimeString());
+        var inp = (document.getElementById('userInputField') || {}).value || '';
+        var out = (document.getElementById('resultOutputBox') || {}).innerText || '';
+        try {
+          var slots = JSON.parse(localStorage.getItem('rmv_local_slots') || '[]');
+          slots.unshift({ id: Date.now(), name: name, date: new Date().toLocaleString(), input: inp, output: out });
+          if (slots.length > 10) slots = slots.slice(0, 10);
+          localStorage.setItem('rmv_local_slots', JSON.stringify(slots));
+          if (tEl) tEl.value = '';
+          this.renderSavedSlots(); this.updateLocalSpaceMeter();
+          RMV_App.showToast('💾 Saved "' + name + '" to Local Device Vault!');
+        } catch (e) { RMV_App.showToast('Local storage full.', 'danger'); }
+      },
+      loadLocalSlot: function(id) {
+        try {
+          var slots = JSON.parse(localStorage.getItem('rmv_local_slots') || '[]');
+          for (var i = 0; i < slots.length; i++) {
+            if (slots[i].id === id) {
+              document.getElementById('userInputField').value = slots[i].input;
+              document.getElementById('resultOutputBox').innerText = slots[i].output;
+              QR_Studio.generateLive();
+              RMV_App.showToast('Loaded "' + slots[i].name + '"'); break;
+            }
+          }
+        } catch (e) {}
+      },
+      deleteLocalSlot: function(id) {
+        try {
+          var slots = JSON.parse(localStorage.getItem('rmv_local_slots') || '[]').filter(function(s){ return s.id !== id; });
+          localStorage.setItem('rmv_local_slots', JSON.stringify(slots));
+          this.renderSavedSlots(); this.updateLocalSpaceMeter();
+        } catch (e) {}
+      },
+      renderSavedSlots: function() {
+        var box = document.getElementById('localSlotsList'); if (!box) return;
+        try {
+          var slots = JSON.parse(localStorage.getItem('rmv_local_slots') || '[]');
+          if (!slots.length) { box.innerHTML = '<span class="text-[11px] opacity-70">No local projects saved yet.</span>'; return; }
+          box.innerHTML = slots.map(function(s) {
+            return '<div class="flex items-center justify-between gap-2 p-2 rounded-lg border border-black/20 mb-1.5 text-[11px]"><span class="font-bold truncate">📄 ' + RMV_EnterpriseGuard.sanitizeText(s.name) + '</span><div class="flex gap-1 shrink-0"><button onclick="RMV_AuroraEngine.loadLocalSlot(' + s.id + ')" class="bg-[#00E5FF] text-[#050505] font-bold px-2 py-0.5 rounded cursor-pointer">Load</button><button onclick="RMV_AuroraEngine.deleteLocalSlot(' + s.id + ')" class="bg-[#D92638] text-white font-bold px-2 py-0.5 rounded cursor-pointer">×</button></div></div>';
+          }).join('');
+        } catch (e) {}
+      },
+      saveDirectToComputer: function(content, suggestedName, mime) {
+        if (window.showSaveFilePicker) {
+          window.showSaveFilePicker({ suggestedName: suggestedName }).then(function(h) {
+            return h.createWritable().then(function(w) { return w.write(content).then(function() { return w.close(); }); });
+          }).then(function() { RMV_App.showToast('💻 Saved directly to your folder!'); })
+            .catch(function() { RMV_DownloadEngine.downloadBlob(content, mime, suggestedName); });
+        } else { RMV_DownloadEngine.downloadBlob(content, mime, suggestedName); }
+      },
+      getRawWorkspaceSnippet: function() { return (document.getElementById('userInputField') || {}).value || OMNI_CLIENT_CONFIG.identity.brandName; },
+      buildDeepTextFragmentUrl: function() {
+        var base = (window.location.href && window.location.href.indexOf('http') === 0) ? window.location.href.split('#')[0] : OMNI_CLIENT_CONFIG.identity.mainWebsiteUrl;
+        return base + '#:~:text=' + encodeURIComponent(this.getRawWorkspaceSnippet().slice(0, 32));
+      },
+      buildDynamicViralPost: function() {
+        var id = OMNI_CLIENT_CONFIG.identity;
+        return '🔥 QR Code Viewer, Creator & Generator (Free Offline Studio)\nBy ' + id.brandName + ' • ' + id.directWhatsApp + '\n👉 ' + id.mainWebsiteUrl;
+      },
+      openSharingTextSheet: function() {
+        var el = document.getElementById('sharePreviewTextFragment');
+        if (el) el.textContent = '"' + this.getRawWorkspaceSnippet().slice(0, 140) + '" ' + this.buildDeepTextFragmentUrl();
+        this.renderSharePlatformsGrid('');
+        RMV_App.showModal('universalShareModal');
+      },
+      filterSharePlatforms: function(q) { this.renderSharePlatformsGrid(q || ''); },
+      renderSharePlatformsGrid: function(query) {
+        var grid = document.getElementById('all95SharePlatformsGrid'); if (!grid) return;
+        var q = String(query || '').toLowerCase().trim(), html = '';
+        for (var i = 0; i < this.ALL_SHARE_PLATFORMS.length; i++) {
+          var item = this.ALL_SHARE_PLATFORMS[i];
+          if (q && item.name.toLowerCase().indexOf(q) === -1 && item.sub.toLowerCase().indexOf(q) === -1) continue;
+          html += '<button type="button" onclick="RMV_AuroraEngine.shareToPlatform(\'' + item.id + '\')" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/80 hover:border-[#00E5FF] text-white flex flex-col items-center text-center gap-1 cursor-pointer"><span class="text-xl">' + item.icon + '</span><span class="text-[11px] font-extrabold line-clamp-1">' + item.name + '</span></button>';
+        }
+        grid.innerHTML = html || '<div class="col-span-full text-center text-xs text-slate-400">No match found.</div>';
+      },
+      shareToPlatform: function(platform) {
+        var id = OMNI_CLIENT_CONFIG.identity, url = this.buildDeepTextFragmentUrl(), raw = this.getRawWorkspaceSnippet();
+        var eUrl = encodeURIComponent(url), eTxt = encodeURIComponent(this.buildDynamicViralPost());
+        if (platform === 'native' || platform === 'sendtodevice') {
+          if (navigator.share) { navigator.share({ title: document.title, text: raw, url: url }).catch(function(){}); return; }
+          this.copyText(raw + '\n' + url, 'Copied with deep-link!'); return;
+        }
+        if (platform === 'copywithlink') { this.copyText('"' + raw + '"\n' + url, 'Copied with deep-link!'); return; }
+        if (platform === 'copywithoutlink') { this.copyText(raw, 'Copied pure payload without link!'); return; }
+        if (platform === 'copypost') { this.copyText(this.buildDynamicViralPost(), 'Copied AIDA viral post!'); return; }
+        if (platform === 'wabroadcast') { window.open('https://wa.me/?text=' + eTxt, '_blank'); return; }
+        if (platform === 'waadmin') { window.open('https://wa.me/' + id.whatsAppRawDigits + '?text=' + encodeURIComponent(raw), '_blank'); return; }
+        if (platform === 'wacatalog') { window.open('https://wa.me/c/' + id.whatsAppRawDigits, '_blank'); return; }
+        if (platform === 'wachannel') { window.open('https://whatsapp.com/channel/0029Vb77sCJLikg2rvaE9M05', '_blank'); return; }
+        for (var i = 0; i < this.ALL_SHARE_PLATFORMS.length; i++) {
+          var f = this.ALL_SHARE_PLATFORMS[i];
+          if (f.id === platform) {
+            if (f.mode === 'pdf') { RMV_App.hideModal('universalShareModal'); window.print(); return; }
+            if (f.mode === 'tts') { RMV_App.speakOutput(); return; }
+            if (f.mode === 'file_txt') { RMV_App.saveTextFormat('txt'); return; }
+            if (f.mode === 'embed') { this.copyText('<iframe src="' + url + '" width="100%" height="780" style="border:0;border-radius:16px;"></iframe>', 'Embed code copied!'); return; }
+            if (f.url) { window.open(f.url.replace('{URL}', eUrl).replace('{TEXT}', eTxt).replace('{TITLE}', encodeURIComponent(document.title)).replace('{RAW_OUTPUT}', encodeURIComponent(raw)), '_blank'); return; }
+            if (f.openUrl) { this.copyText(this.buildDynamicViralPost(), 'Copied! Opening ' + f.name); window.open(f.openUrl, '_blank'); return; }
+          }
+        }
+      },
+      copyText: function(txt, toastMsg) {
+        try {
+          var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          RMV_App.showToast(toastMsg);
+        } catch (e) { if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ RMV_App.showToast(toastMsg); }); }
+      }
+    };
+    window.RMV_AuroraEngine = RMV_AuroraEngine;
+
+    var RMV_ClientProfileEngine = { openStudio: function() { RMV_ModeEngine.requestProLicense(); } };
+    window.RMV_ClientProfileEngine = RMV_ClientProfileEngine;
+
+    var RMV_RetentionEngine = {
+      scrollFired: false, exitFired: false, copyFired: false, idleTimer: null,
+      initAllRetentions: function() {
+        try {
+          var v = parseInt(localStorage.getItem('rmv_visit_streak') || '0', 10) + 1;
+          localStorage.setItem('rmv_visit_streak', String(v));
+          var b = document.getElementById('visitorStreakBadge'), t = document.getElementById('loyaltyTierBadge');
+          if (b) b.innerText = '🔥 Visit #' + v;
+          if (t) t.innerText = v >= 10 ? '👑 Sovereign VIP' : (v >= 5 ? '🥈 Silver' : (v >= 3 ? '🥉 Bronze' : '✨ New Member'));
+        } catch (e) {}
+        try { if (!sessionStorage.getItem('rmv_retention_shown')) { setTimeout(function() { sessionStorage.setItem('rmv_retention_shown', 'true'); RMV_App.showModal('systemRetentionModal'); }, 120000); } } catch (e) {}
+        var self = this;
+        window.addEventListener('scroll', function() {
+          if (self.scrollFired) return;
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h > 120 && (window.scrollY / h) >= 0.65) { self.scrollFired = true; RMV_App.showToast('📌 Save this QR Studio offline using .HTML in the top bar!'); }
+        });
+        document.addEventListener('mouseout', function(e) {
+          if (!self.exitFired && e.clientY <= 4) { self.exitFired = true; RMV_App.showToast('👑 Keep this offline QR tool free forever — tap .HTML to save!'); }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            var ms = document.querySelectorAll('.modal-overlay.active');
+            for (var i = 0; i < ms.length; i++) ms[i].classList.remove('active');
+          }
+        });
+      },
+      notifyPostExecution: function() { var b = document.getElementById('postRunUpgradeBanner'); if (b) b.classList.remove('hidden'); }
+    };
+    window.RMV_RetentionEngine = RMV_RetentionEngine;
+
+    var RMV_ModeEngine = {
+      activeEdition: "free",
+      isWhiteLabelAllowed: function() { return false; },
+      init: function() {
+        document.body.setAttribute("data-rmv-edition", "free");
+        document.body.setAttribute("data-rmv-whitelabel", "locked");
+        var nodes = document.querySelectorAll("[data-pro-only='true']");
+        for (var i = 0; i < nodes.length; i++) nodes[i].style.display = "none";
+      },
+      requestProLicense: function() {
+        window.open("https://wa.me/918652025006?text=" + encodeURIComponent("Hello! I want to inquire about the Pro White-Label Edition for QR Code Viewer, Creator and Generator."), "_blank", "noopener,noreferrer");
+      }
+    };
+    window.RMV_ModeEngine = RMV_ModeEngine;
+
+    var RMV_CreatorCommerceKit = {
+      checkQrContrastRatio: function(fgHex, bgHex) {
+        function lum(hex) {
+          var h = String(hex || "#000000").replace("#", "");
+          if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+          var rgb = [parseInt(h.substr(0,2),16)/255, parseInt(h.substr(2,2),16)/255, parseInt(h.substr(4,2),16)/255];
+          for (var i = 0; i < 3; i++) rgb[i] = rgb[i] <= 0.03928 ? rgb[i]/12.92 : Math.pow((rgb[i]+0.055)/1.055, 2.4);
+          return 0.2126*rgb[0] + 0.7152*rgb[1] + 0.0722*rgb[2];
+        }
+        var l1 = lum(fgHex), l2 = lum(bgHex);
+        var ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        return { ratio: Math.round(ratio * 100) / 100, pass: ratio >= 4.5 };
+      }
+    };
+    window.RMV_CreatorCommerceKit = RMV_CreatorCommerceKit;
+
+    var RMV_EnterpriseGuard = {
+      _undoStacks: {}, maxHistory: 30,
+      sanitizeText: function(raw) {
+        return String(raw === undefined || raw === null ? "" : raw).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      },
+      isSafeUrl: function(rawUrl) {
+        var u = String(rawUrl || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+        return u.indexOf("https://") === 0 || u.indexOf("http://") === 0 || u.indexOf("mailto:") === 0 || u.indexOf("tel:") === 0 || u.indexOf("upi://") === 0 || u.indexOf("tez://") === 0;
+      },
+      escapeCsvCell: function(val) {
+        var s = String(val === undefined || val === null ? "" : val);
+        if (s.length > 0 && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      },
+      pushUndoState: function(k, val) {
+        if (!this._undoStacks[k]) this._undoStacks[k] = [];
+        this._undoStacks[k].push(val);
+        if (this._undoStacks[k].length > this.maxHistory) this._undoStacks[k].shift();
+      },
+      computeQuickHash: function(str) {
+        var s = String(str || ""), h = 2166136261;
+        for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24); }
+        return ("00000000" + (h >>> 0).toString(16)).slice(-8) + "-" + s.length;
+      },
+      bindEnterpriseShortcuts: function() {
+        document.addEventListener("keydown", function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); handleMasterExecution(); }
+          else if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S") && !e.shiftKey) { e.preventDefault(); RMV_DownloadEngine.exportStandaloneHTML("QR_Studio"); }
+        });
+      }
+    };
+    window.RMV_EnterpriseGuard = RMV_EnterpriseGuard;
+
+    var RMV_QualitySuite = {
+      draftPrefix: "rmv_autodraft_qr_",
+      ensureLiveRegion: function() {
+        var el = document.getElementById("rmvLiveRegion");
+        if (!el && document.body) {
+          el = document.createElement("div"); el.id = "rmvLiveRegion";
+          el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+          el.style.cssText = "position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);";
+          document.body.appendChild(el);
+        }
+        return el;
+      },
+      announce: function(msg) { var el = this.ensureLiveRegion(); if (el) { el.textContent = ""; setTimeout(function() { el.textContent = String(msg || ""); }, 20); } },
+      saveDraft: function(k, p) { try { localStorage.setItem(this.draftPrefix + k, JSON.stringify({ ts: new Date().toISOString(), data: p })); } catch (e) {} },
+      buildSafeCsv: function(headers, rows, includeBom) {
+        var lines = [];
+        if (headers && headers.length) lines.push(headers.map(RMV_EnterpriseGuard.escapeCsvCell).join(","));
+        for (var i = 0; i < (rows || []).length; i++) lines.push(rows[i].map(RMV_EnterpriseGuard.escapeCsvCell).join(","));
+        return (includeBom === false ? "" : "\uFEFF") + lines.join("\r\n");
+      },
+      bindGlobalErrorBoundary: function() {
+        window.addEventListener("error", function() { if (window.RMV_App) RMV_App.showToast("Recovered safely from a minor action error.", "danger"); });
+      }
+    };
+    window.RMV_QualitySuite = RMV_QualitySuite;
+
+    /* ==========================================================================
+       BESPOKE DOMAIN ENGINE: QR_Studio (Hardened Scanner + Image Decoder)
+       ========================================================================== */
+    var QR_Studio = {
+      LIBRARY_KEY: "rmv_qr_studio_library_v1",
+      logoDataUrl: "",
+      viewerZoom: 1,
+      cameraStream: null,
+      cameraTimer: null,
+      cameraFacing: "environment",
+      torchOn: false,
+      batchItems: [],
+      decodedUrl: "",
+
+      switchPanel: function(id) {
+        var panels = ['gen','scan','viewer','presets','batch','library','export','help'];
+        for (var i = 0; i < panels.length; i++) {
+          var p = document.getElementById('panel-' + panels[i]);
+          var b = document.getElementById('tabBtn-' + panels[i]);
+          if (p) p.classList.remove('active');
+          if (b) b.classList.remove('active');
+        }
+        var tp = document.getElementById('panel-' + id);
+        var tb = document.getElementById('tabBtn-' + id);
+        if (tp) tp.classList.add('active');
+        if (tb) tb.classList.add('active');
+        if (id === 'scan') this.updateScannerContextBadge();
+        if (id === 'viewer') this.syncViewerClones();
+        if (id === 'library') this.renderLibrary();
+      },
+
+      updateScannerContextBadge: function() {
+        var badge = document.getElementById('qrContextBadge');
+        var notice = document.getElementById('qrCameraEnvNotice');
+        var isSecure = !!(window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+        var isContentUri = (location.protocol === 'content:' || location.protocol === 'file:');
+        if (badge) {
+          badge.textContent = isSecure ? "Secure Context (Camera Ready)" : (isContentUri ? "Local Viewer (Use Image Upload)" : "Non-HTTPS (Upload Only)");
+          badge.style.background = isSecure ? "#00894B" : "#D92638";
+          badge.style.color = "#FFFFFF";
+        }
+        if (notice && !isSecure) {
+          notice.innerHTML = '<strong>Note:</strong> Your file is opened via <code>' + RMV_EnterpriseGuard.sanitizeText(location.protocol || 'local') + '</code>. Browsers block live camera on non-HTTPS/local viewers — <strong>Image Upload, Drag-Drop &amp; Clipboard Paste still work 100% offline</strong>. Host on HTTPS/GitHub Pages/Vercel for live camera.';
+        }
+      },
+
+      onTypeChange: function() {
+        var type = document.getElementById('qrTypeSelect').value;
+        var box = document.getElementById('qrDynamicFields');
+        var html = '';
+        if (type === 'url' || type === 'social') {
+          html = '<input type="url" id="qf_url" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" placeholder="https://example.com" value="https://rmvapexgroup.blogspot.com/">';
+        } else if (type === 'upi') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input type="text" id="qf_pa" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="rmvgroupsworld@oksbi"><input type="text" id="qf_pn" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="Ramesh Mewalal Vishwakarma"><input type="number" id="qf_am" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" placeholder="Amount ₹"></div>';
+        } else if (type === 'wifi') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input type="text" id="qf_ssid" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="RMV_Guest_WiFi"><input type="text" id="qf_pass" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="Welcome2026"><select id="qf_enc" onchange="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Open</option></select></div>';
+        } else if (type === 'vcard') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="text" id="qf_fn" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="Ramesh Mewalal Vishwakarma"><input type="text" id="qf_org" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="RMV APEX GROUP"><input type="tel" id="qf_tel" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="+918652025006"><input type="email" id="qf_em" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="rmvapexconsulting@gmail.com"></div>';
+        } else if (type === 'whatsapp') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="tel" id="qf_wa" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="918652025006"><input type="text" id="qf_wamsg" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="Hello RMV APEX GROUP!"></div>';
+        } else if (type === 'email') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="email" id="qf_to" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="rmvapexconsulting@gmail.com"><input type="text" id="qf_sub" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="Business Inquiry"></div>';
+        } else if (type === 'phone') {
+          html = '<input type="tel" id="qf_phone" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="+918652025006">';
+        } else if (type === 'sms') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="tel" id="qf_smsnum" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="+918652025006"><input type="text" id="qf_smsbody" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="Hello!"></div>';
+        } else if (type === 'geo') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="text" id="qf_lat" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="19.2094"><input type="text" id="qf_lng" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="72.8482"></div>';
+        } else if (type === 'calendar') {
+          html = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="text" id="qf_evtitle" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="Strategy Meeting"><input type="text" id="qf_evdate" oninput="QR_Studio.buildPayloadFromFields()" class="apex-input text-xs" value="20261225"></div>';
+        } else {
+          html = '<p class="text-[11px] text-[#334155]">Type or paste your text directly inside the Formatted QR Payload box below.</p>';
+        }
+        box.innerHTML = html;
+        this.buildPayloadFromFields();
+      },
+
+      buildPayloadFromFields: function() {
+        var type = document.getElementById('qrTypeSelect').value;
+        var g = function(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; };
+        var p = "";
+        if (type === 'url' || type === 'social') p = g('qf_url');
+        else if (type === 'upi') p = "upi://pay?pa=" + encodeURIComponent(g('qf_pa')) + "&pn=" + encodeURIComponent(g('qf_pn')) + (g('qf_am') ? "&am=" + encodeURIComponent(g('qf_am')) : "") + "&cu=INR";
+        else if (type === 'wifi') p = "WIFI:T:" + g('qf_enc') + ";S:" + g('qf_ssid') + ";P:" + g('qf_pass') + ";;";
+        else if (type === 'vcard') p = "BEGIN:VCARD\nVERSION:3.0\nFN:" + g('qf_fn') + "\nORG:" + g('qf_org') + "\nTEL:" + g('qf_tel') + "\nEMAIL:" + g('qf_em') + "\nEND:VCARD";
+        else if (type === 'whatsapp') p = "https://wa.me/" + g('qf_wa').replace(/[^0-9]/g, '') + (g('qf_wamsg') ? "?text=" + encodeURIComponent(g('qf_wamsg')) : "");
+        else if (type === 'email') p = "mailto:" + g('qf_to') + (g('qf_sub') ? "?subject=" + encodeURIComponent(g('qf_sub')) : "");
+        else if (type === 'phone') p = "tel:" + g('qf_phone');
+        else if (type === 'sms') p = "SMSTO:" + g('qf_smsnum') + ":" + g('qf_smsbody');
+        else if (type === 'geo') p = "geo:" + g('qf_lat') + "," + g('qf_lng');
+        else if (type === 'calendar') p = "BEGIN:VEVENT\nSUMMARY:" + g('qf_evtitle') + "\nDTSTART:" + g('qf_evdate') + "\nEND:VEVENT";
+        if (p) document.getElementById('userInputField').value = p;
+        this.generateLive();
+      },
+
+      generateLive: function() {
+        var payload = (document.getElementById('userInputField').value || "").trim() || "https://rmvapexgroup.blogspot.com/";
+        var fg = document.getElementById('qrFgColor').value || "#050505";
+        var bg = document.getElementById('qrBgColor').value || "#FFFFFF";
+        var size = parseInt(document.getElementById('qrSizeRange').value, 10) || 280;
+        var ec = document.getElementById('qrEcLevel').value || "M";
+        var margin = parseInt(document.getElementById('qrMargin').value, 10) || 12;
+        var caption = (document.getElementById('qrCaptionText').value || "").trim();
+        var rounded = document.getElementById('qrRoundedFrame').checked;
+        var transparent = document.getElementById('qrTransparentBg').checked;
+
+        var cCheck = RMV_CreatorCommerceKit.checkQrContrastRatio(fg, bg);
+        var badge = document.getElementById('qrContrastBadge'), kpi = document.getElementById('kpiContrastVal'), warn = document.getElementById('qrSafetyWarning');
+        if (badge) { badge.textContent = "Contrast: " + cCheck.ratio + ":1 (" + (cCheck.pass ? "PASS" : "LOW!") + ")"; badge.style.background = cCheck.pass ? "#00894B" : "#D92638"; }
+        if (kpi) { kpi.textContent = cCheck.ratio + ":1 " + (cCheck.pass ? "PASS" : "WARN"); kpi.style.color = cCheck.pass ? "#00894B" : "#D92638"; }
+        if (warn) {
+          if (!cCheck.pass) { warn.classList.remove('hidden'); warn.textContent = "⚠️ Low contrast (" + cCheck.ratio + ":1). Smartphones may fail to scan."; }
+          else { warn.classList.add('hidden'); }
+        }
+
+        var stage = document.getElementById('qrPreviewStage');
+        stage.style.padding = margin + "px";
+        stage.style.background = transparent ? "transparent" : bg;
+        stage.style.borderRadius = rounded ? "16px" : "0px";
+        document.getElementById('qrCaptionPreview').textContent = caption;
+        document.getElementById('qrCaptionPreview').style.color = fg;
+
+        var target = document.getElementById('qrRenderTarget');
+        target.innerHTML = "";
+        if (typeof QRCode !== "undefined") {
+          var levelMap = { L: QRCode.CorrectLevel.L, M: QRCode.CorrectLevel.M, Q: QRCode.CorrectLevel.Q, H: QRCode.CorrectLevel.H };
+          try {
+            new QRCode(target, { text: payload, width: size, height: size, colorDark: fg, colorLight: transparent ? "rgba(0,0,0,0)" : bg, correctLevel: levelMap[ec] || QRCode.CorrectLevel.M });
+            var self = this;
+            setTimeout(function() {
+              if (self.logoDataUrl) {
+                var c = target.querySelector('canvas');
+                if (c) {
+                  var ctx = c.getContext('2d'), img = new Image();
+                  img.onload = function() {
+                    var ls = Math.round(size * 0.2), x = Math.round((size - ls) / 2), y = Math.round((size - ls) / 2);
+                    ctx.fillStyle = bg; ctx.fillRect(x - 4, y - 4, ls + 8, ls + 8);
+                    ctx.drawImage(img, x, y, ls, ls);
+                    var im = target.querySelector('img'); if (im) im.src = c.toDataURL('image/png');
+                  };
+                  img.src = self.logoDataUrl;
+                }
+              }
+              self.syncViewerClones();
+            }, 60);
+          } catch (e) {
+            target.innerHTML = '<div class="p-4 text-xs text-[#D92638] font-bold">Payload too large for QR version.</div>';
+          }
+        }
+      },
+
+      handleLogoUpload: function(input) {
+        if (!input.files || !input.files[0]) return;
+        var r = new FileReader(), self = this;
+        r.onload = function(e) { self.logoDataUrl = e.target.result; document.getElementById('qrEcLevel').value = 'H'; self.generateLive(); };
+        r.readAsDataURL(input.files[0]);
+      },
+      removeLogo: function() { this.logoDataUrl = ""; document.getElementById('qrLogoUpload').value = ""; this.generateLive(); },
+      getCanvas: function() { return document.querySelector('#qrRenderTarget canvas'); },
+      exportQRImage: function(fmt) {
+        var c = this.getCanvas(); if (!c) { RMV_App.showToast('Generate a QR code first.', 'danger'); return; }
+        var a = document.createElement('a');
+        a.href = c.toDataURL(fmt === 'jpeg' ? 'image/jpeg' : 'image/png', 0.95);
+        a.download = (document.getElementById('qrTitleInput').value || "RMV_QR").replace(/[^A-Za-z0-9_-]+/g, "_") + '.' + fmt;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      },
+      exportAuthenticSVG: function() {
+        var c = this.getCanvas(); if (!c) { RMV_App.showToast('Generate a QR code first.', 'danger'); return; }
+        var ctx = c.getContext('2d'), w = c.width, h = c.height, data = ctx.getImageData(0, 0, w, h).data;
+        var fg = document.getElementById('qrFgColor').value || '#050505', bg = document.getElementById('qrBgColor').value || '#FFFFFF';
+        var step = Math.max(1, Math.floor(w / 58)), rects = '';
+        for (var y = 0; y < h; y += step) {
+          for (var x = 0; x < w; x += step) {
+            var idx = ((y * w) + x) * 4;
+            if (data[idx+3] > 128 && ((data[idx] + data[idx+1] + data[idx+2]) / 3) < 128) {
+              rects += '<rect x="' + x + '" y="' + y + '" width="' + step + '" height="' + step + '" fill="' + fg + '"/>';
+            }
+          }
+        }
+        var svg = '<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '"><rect width="100%" height="100%" fill="' + bg + '"/>' + rects + '</svg>';
+        RMV_DownloadEngine.downloadBlob(svg, 'image/svg+xml;charset=utf-8', 'RMV_QR.svg');
+      },
+      copyPayload: function() { RMV_AuroraEngine.copyText(document.getElementById('userInputField').value, 'QR payload copied!'); },
+      syncViewerClones: function() {
+        var c = this.getCanvas(); if (!c) return;
+        var url = c.toDataURL('image/png');
+        var lc = document.getElementById('viewerLightClone'), dc = document.getElementById('viewerDarkClone');
+        if (lc) lc.innerHTML = '<img src="' + url + '" style="width:220px;height:220px;transform:scale(' + this.viewerZoom + ');" alt="QR Light Preview">';
+        if (dc) dc.innerHTML = '<img src="' + url + '" style="width:220px;height:220px;transform:scale(' + this.viewerZoom + ');" alt="QR Dark Preview">';
+      },
+      setViewerZoom: function(d) { this.viewerZoom = Math.min(2, Math.max(0.5, this.viewerZoom + d)); document.getElementById('viewerZoomLabel').textContent = Math.round(this.viewerZoom * 100) + '%'; this.syncViewerClones(); },
+      resetViewerZoom: function() { this.viewerZoom = 1; document.getElementById('viewerZoomLabel').textContent = '100%'; this.syncViewerClones(); },
+      loadSamplePreset: function(type) { document.getElementById('qrTypeSelect').value = type; this.onTypeChange(); this.switchPanel('gen'); RMV_App.showToast('Loaded "' + type.toUpperCase() + '" preset!'); },
+
+      /* HARDENED CAMERA SCANNER + TORCH + MULTI-PASS IMAGE DECODER */
+      setScannerDiag: function(msg, isErr) {
+        var el = document.getElementById('qrScannerDiagnostic');
+        if (el) { el.textContent = "Status: " + msg; el.style.color = isErr ? "#D92638" : "#00894B"; }
+      },
+      startCamera: function() {
+        var self = this, video = document.getElementById('qrVideo');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          this.setScannerDiag("Camera API unavailable in this viewer. Use Image Upload.", true);
+          RMV_App.showToast('Camera unavailable here. Use Image Upload below.', 'danger');
+          return;
+        }
+        this.stopCamera();
+        this.setScannerDiag("Requesting camera permission...");
+        var constraints = { video: { facingMode: { ideal: this.cameraFacing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false };
+        navigator.mediaDevices.getUserMedia(constraints).then(function(stream) {
+          self.cameraStream = stream;
+          video.srcObject = stream;
+          video.setAttribute('playsinline', 'true');
+          video.muted = true;
+          video.classList.remove('hidden');
+          document.getElementById('qrCameraPlaceholder').classList.add('hidden');
+          var playPromise = video.play();
+          if (playPromise && playPromise.catch) playPromise.catch(function(){});
+          self.setScannerDiag("Live camera active — scanning frames...");
+          self.cameraTimer = setInterval(function() { self.scanVideoFrame(); }, 300);
+        }).catch(function(err) {
+          var reason = (err && err.name) ? err.name : "Permission/HTTPS blocked";
+          self.setScannerDiag("Camera failed (" + reason + "). Use Image Upload.", true);
+          RMV_App.showToast('Camera blocked (' + reason + '). Use Image Upload.', 'danger');
+        });
+      },
+      stopCamera: function() {
+        if (this.cameraTimer) { clearInterval(this.cameraTimer); this.cameraTimer = null; }
+        if (this.cameraStream) {
+          var tracks = this.cameraStream.getTracks();
+          for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+          this.cameraStream = null;
+        }
+        this.torchOn = false;
+        var v = document.getElementById('qrVideo'), ph = document.getElementById('qrCameraPlaceholder');
+        if (v) { v.pause(); v.srcObject = null; v.classList.add('hidden'); }
+        if (ph) ph.classList.remove('hidden');
+        this.setScannerDiag("Camera stopped.");
+      },
+      switchCameraFacing: function() {
+        this.cameraFacing = (this.cameraFacing === 'environment') ? 'user' : 'environment';
+        if (this.cameraStream) this.startCamera();
+        else RMV_App.showToast('Camera set to ' + (this.cameraFacing === 'environment' ? 'Rear' : 'Front'));
+      },
+      toggleTorch: function() {
+        if (!this.cameraStream) { RMV_App.showToast('Start camera first to toggle torch.', 'danger'); return; }
+        var track = this.cameraStream.getVideoTracks()[0];
+        if (!track || !track.applyConstraints) { RMV_App.showToast('Torch not supported on this device.', 'danger'); return; }
+        var next = !this.torchOn, self = this;
+        track.applyConstraints({ advanced: [{ torch: next }] }).then(function() {
+          self.torchOn = next;
+          RMV_App.showToast(next ? 'Torch ON' : 'Torch OFF');
+        }).catch(function() { RMV_App.showToast('Torch unsupported by browser/lens.', 'danger'); });
+      },
+      scanVideoFrame: function() {
+        var video = document.getElementById('qrVideo'), canvas = document.getElementById('qrScanCanvas');
+        if (!video || video.readyState < 2) return;
+        var w = video.videoWidth || 640, h = video.videoHeight || 480;
+        if (!w || !h) return;
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, w, h);
+        this.decodeCanvasMultiPass(canvas, true);
+      },
+
+      decodeCanvasMultiPass: function(canvas, fromCamera) {
+        var ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+        // Pass 1: Native BarcodeDetector if available
+        if (window.BarcodeDetector) {
+          var self = this;
+          try {
+            var det = new BarcodeDetector({ formats: ['qr_code'] });
+            det.detect(canvas).then(function(codes) {
+              if (codes && codes.length && codes[0].rawValue) {
+                self.showDecodedResult(codes[0].rawValue);
+                if (fromCamera) self.stopCamera();
+              }
+            }).catch(function(){});
+          } catch (e) {}
+        }
+        // Pass 2: jsQR standard
+        if (typeof jsQR !== 'undefined') {
+          var imgData = ctx.getImageData(0, 0, w, h);
+          var code = jsQR(imgData.data, w, h, { inversionAttempts: "attemptBoth" });
+          if (code && code.data) {
+            this.showDecodedResult(code.data);
+            if (fromCamera) this.stopCamera();
+            return true;
+          }
+          // Pass 3: Scaled down/up pass for high-res screenshots
+          if (!fromCamera && Math.max(w, h) > 1000) {
+            var scale = 900 / Math.max(w, h);
+            var tmp = document.createElement('canvas');
+            tmp.width = Math.round(w * scale); tmp.height = Math.round(h * scale);
+            var tctx = tmp.getContext('2d');
+            tctx.drawImage(canvas, 0, 0, tmp.width, tmp.height);
+            var d2 = tctx.getImageData(0, 0, tmp.width, tmp.height);
+            var c2 = jsQR(d2.data, tmp.width, tmp.height, { inversionAttempts: "attemptBoth" });
+            if (c2 && c2.data) { this.showDecodedResult(c2.data); return true; }
+          }
+        }
+        return false;
+      },
+
+      onDecodeFileChange: function(input) {
+        if (input && input.files && input.files[0]) this.decodeFromFile(input.files[0]);
+      },
+      decodeFromFile: function(file) {
+        if (!file) return;
+        var self = this;
+        this.setScannerDiag("Decoding image: " + file.name + "...");
+        var finishDecode = function(imgSrc) {
+          var img = new Image();
+          img.onload = function() {
+            var w = img.naturalWidth || img.width || 512, h = img.naturalHeight || img.height || 512;
+            var c = document.createElement('canvas'); c.width = w; c.height = h;
+            var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+            var ok = self.decodeCanvasMultiPass(c, false);
+            if (!ok) {
+              self.setScannerDiag("No QR found in " + file.name + " (try a cropped/clearer image).", true);
+              RMV_App.showToast('No QR code detected in image.', 'danger');
+            }
+          };
+          img.onerror = function() {
+            self.setScannerDiag("Could not read image format.", true);
+            RMV_App.showToast('Unsupported or corrupted image.', 'danger');
+          };
+          img.src = imgSrc;
+        };
+
+        if (window.URL && URL.createObjectURL) {
+          var bUrl = URL.createObjectURL(file);
+          finishDecode(bUrl);
+          setTimeout(function() { URL.revokeObjectURL(bUrl); }, 5000);
+        } else {
+          var r = new FileReader();
+          r.onload = function(e) { finishDecode(e.target.result); };
+          r.readAsDataURL(file);
+        }
+      },
+
+      decodeCurrentGeneratorQR: function() {
+        var c = this.getCanvas();
+        if (!c) { RMV_App.showToast('Generate a QR code first.', 'danger'); return; }
+        var ok = this.decodeCanvasMultiPass(c, false);
+        if (!ok) RMV_App.showToast('Could not self-decode current QR.', 'danger');
+      },
+
+      showDecodedResult: function(text) {
+        document.getElementById('decodedTextOutput').textContent = text;
+        var isSafe = RMV_EnterpriseGuard.isSafeUrl(text);
+        var badge = document.getElementById('decodedTypeBadge'), openBtn = document.getElementById('openDecodedUrlBtn');
+        if (isSafe) {
+          badge.textContent = "Verified Link"; badge.style.background = "#00894B";
+          openBtn.classList.remove('hidden'); this.decodedUrl = text;
+        } else {
+          badge.textContent = text.indexOf("WIFI:") === 0 ? "Wi-Fi" : (text.indexOf("BEGIN:VCARD") === 0 ? "vCard" : "Text");
+          badge.style.background = "#334155";
+          openBtn.classList.add('hidden'); this.decodedUrl = "";
+        }
+        document.getElementById('resultOutputBox').innerText = "[DECODED QR]\n" + text;
+        this.setScannerDiag("Decoded successfully!");
+        RMV_App.showToast('✅ QR Code decoded successfully!');
+      },
+      copyDecoded: function() { RMV_AuroraEngine.copyText(document.getElementById('decodedTextOutput').textContent, 'Decoded text copied!'); },
+      openDecodedUrlSafely: function() {
+        if (!this.decodedUrl || !RMV_EnterpriseGuard.isSafeUrl(this.decodedUrl)) return;
+        if (confirm("Open external link?\n\n" + this.decodedUrl)) window.open(this.decodedUrl, '_blank', 'noopener,noreferrer');
+      },
+      exportDecodedTxt: function() { RMV_DownloadEngine.downloadBlob(document.getElementById('decodedTextOutput').textContent, 'text/plain;charset=utf-8', 'Decoded_QR.txt'); },
+      sendDecodedToCreator: function() { document.getElementById('userInputField').value = document.getElementById('decodedTextOutput').textContent; this.switchPanel('gen'); this.generateLive(); },
+
+      /* Batch CSV & ZIP */
+      loadBatchSample: function() { document.getElementById('batchTextarea').value = "RMV_Website,https://rmvapexgroup.blogspot.com/\nRMV_Marketplace,https://rmvapexgroupmarketplaces.blogspot.com/\nFounder_Card,https://ramesh27952.wcard.me"; },
+      loadBatchCsvFile: function(input) {
+        if (!input.files || !input.files[0]) return;
+        var r = new FileReader(); r.onload = function(e) { document.getElementById('batchTextarea').value = e.target.result; }; r.readAsText(input.files[0]);
+      },
+      runBatchGeneration: function() {
+        var raw = (document.getElementById('batchTextarea').value || "").trim(), grid = document.getElementById('batchPreviewGrid');
+        if (!raw) { RMV_App.showToast('Enter batch rows first.', 'danger'); return; }
+        var lines = raw.split(/\r?\n/); this.batchItems = []; grid.innerHTML = "";
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim(); if (!line) continue;
+          var idx = line.indexOf(','), label = idx !== -1 ? line.slice(0, idx).trim() : ("QR_" + (i + 1)), val = idx !== -1 ? line.slice(idx + 1).trim() : line;
+          var card = document.createElement('div'); card.className = "p-2.5 bg-white rounded-xl border border-[#050505] flex flex-col items-center text-center";
+          var holder = document.createElement('div'); card.appendChild(holder);
+          var cap = document.createElement('div'); cap.className = "text-[10px] font-bold mt-1 text-[#050505] truncate w-full"; cap.textContent = label; card.appendChild(cap);
+          grid.appendChild(card);
+          if (typeof QRCode !== 'undefined') new QRCode(holder, { text: val, width: 120, height: 120, correctLevel: QRCode.CorrectLevel.M });
+          this.batchItems.push({ label: label, value: val, holder: holder });
+        }
+        document.getElementById('batchStatusBar').textContent = "Generated " + this.batchItems.length + " QR code(s).";
+      },
+      exportBatchZip: function() {
+        if (!this.batchItems.length || typeof JSZip === 'undefined') { RMV_App.showToast('Process batch first.', 'danger'); return; }
+        var zip = new JSZip();
+        for (var i = 0; i < this.batchItems.length; i++) {
+          var c = this.batchItems[i].holder.querySelector('canvas');
+          if (c) zip.file(this.batchItems[i].label.replace(/[^A-Za-z0-9_-]+/g, "_") + "_" + (i + 1) + ".png", c.toDataURL('image/png').split(',')[1], { base64: true });
+        }
+        zip.generateAsync({ type: 'blob' }).then(function(blob) { RMV_DownloadEngine.downloadBlob(blob, 'application/zip', 'RMV_Batch_QRs_' + Date.now() + '.zip'); });
+      },
+      exportBatchCsvReport: function() {
+        if (!this.batchItems.length) return;
+        RMV_DownloadEngine.exportDatasetCSV(["Index", "Label", "Content", "Status"], this.batchItems.map(function(it, idx) { return [idx + 1, it.label, it.value, "GENERATED"]; }), "Batch_QR_Report");
+      },
+
+      /* Local Library */
+      getLibrary: function() { try { return JSON.parse(localStorage.getItem(this.LIBRARY_KEY) || "[]"); } catch (e) { return []; } },
+      saveCurrentToLibrary: function() {
+        var list = this.getLibrary();
+        list.unshift({ id: Date.now(), title: (document.getElementById('qrTitleInput').value || "Untitled QR").trim(), payload: (document.getElementById('userInputField').value || "").trim(), type: document.getElementById('qrTypeSelect').value, date: new Date().toLocaleString() });
+        if (list.length > 50) list = list.slice(0, 50);
+        try { localStorage.setItem(this.LIBRARY_KEY, JSON.stringify(list)); } catch (e) {}
+        this.updateLibraryCount(); RMV_App.showToast('Saved to local QR Library!');
+      },
+      updateLibraryCount: function() { var el = document.getElementById('kpiSavedCount'); if (el) el.textContent = this.getLibrary().length + " QRs"; },
+      renderLibrary: function() {
+        var box = document.getElementById('qrLibraryList'); if (!box) return;
+        var q = (document.getElementById('librarySearchInput').value || "").toLowerCase().trim(), list = this.getLibrary(), html = '';
+        for (var i = 0; i < list.length; i++) {
+          var it = list[i];
+          if (q && it.title.toLowerCase().indexOf(q) === -1 && it.payload.toLowerCase().indexOf(q) === -1) continue;
+          html += '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#FFF8DC] border border-[#050505]/25 text-xs"><div class="min-w-0 flex-1"><strong>' + RMV_EnterpriseGuard.sanitizeText(it.title) + '</strong><div class="font-mono text-[10px] opacity-80 truncate">' + RMV_EnterpriseGuard.sanitizeText(it.payload) + '</div></div><div class="flex gap-1.5 shrink-0"><button onclick="QR_Studio.loadFromLibrary(' + it.id + ')" class="bg-[#00E5FF] text-[#050505] font-bold px-2.5 py-1 rounded-lg cursor-pointer">Load</button><button onclick="QR_Studio.deleteFromLibrary(' + it.id + ')" class="bg-[#DC2626] text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">Delete</button></div></div>';
+        }
+        box.innerHTML = html || '<p class="text-xs opacity-70 p-3">No saved QR codes yet.</p>';
+        this.updateLibraryCount();
+      },
+      loadFromLibrary: function(id) {
+        var list = this.getLibrary();
+        for (var i = 0; i < list.length; i++) { if (list[i].id === id) { document.getElementById('qrTitleInput').value = list[i].title; document.getElementById('userInputField').value = list[i].payload; this.switchPanel('gen'); this.generateLive(); break; } }
+      },
+      deleteFromLibrary: function(id) {
+        try { localStorage.setItem(this.LIBRARY_KEY, JSON.stringify(this.getLibrary().filter(function(x) { return x.id !== id; }))); } catch (e) {}
+        this.renderLibrary();
+      },
+      exportLibraryJson: function() { RMV_DownloadEngine.downloadBlob(JSON.stringify(this.getLibrary(), null, 2), 'application/json', 'RMV_QR_Library.json'); },
+      clearLibrary: function() { if (!confirm('Clear all saved QR codes?')) return; try { localStorage.removeItem(this.LIBRARY_KEY); } catch (e) {} this.renderLibrary(); }
+    };
+    window.QR_Studio = QR_Studio;
+
+    function handleMasterExecution() {
+      QR_Studio.generateLive();
+      var payload = (document.getElementById('userInputField').value || "").trim(), out = document.getElementById('resultOutputBox');
+      if (!payload) { out.innerText = "Please enter QR content first."; return; }
+      RMV_EnterpriseGuard.pushUndoState('workspace', payload);
+      RMV_QualitySuite.saveDraft('workspace', payload);
+      out.innerText = "[RMV APEX GROUP ™ QR STUDIO | " + new Date().toISOString() + "]\nIntegrity Seal: " + RMV_EnterpriseGuard.computeQuickHash(payload) + "\nPayload: " + payload;
+      if (window.RMV_RetentionEngine) RMV_RetentionEngine.notifyPostExecution();
+    }
+
+    window.onload = function() {
+      RMV_ModeEngine.init();
+      RMV_App.init();
+      RMV_AuroraEngine.initThemeAndStorage();
+      RMV_EnterpriseGuard.bindEnterpriseShortcuts();
+      RMV_QualitySuite.ensureLiveRegion();
+      RMV_QualitySuite.bindGlobalErrorBoundary();
+      QR_Studio.onTypeChange();
+      QR_Studio.updateLibraryCount();
+      QR_Studio.updateScannerContextBadge();
+
+      var dz = document.getElementById('qrDropZone');
+      if (dz) {
+        dz.addEventListener('dragover', function(e) { e.preventDefault(); });
+        dz.addEventListener('drop', function(e) {
+          e.preventDefault();
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) QR_Studio.decodeFromFile(e.dataTransfer.files[0]);
+        });
+      }
+      document.addEventListener('paste', function(e) {
+        if (e.clipboardData && e.clipboardData.items) {
+          for (var i = 0; i < e.clipboardData.items.length; i++) {
+            if (e.clipboardData.items[i].type.indexOf('image/') === 0) {
+              QR_Studio.decodeFromFile(e.clipboardData.items[i].getAsFile());
+              QR_Studio.switchPanel('scan');
+              break;
+            }
+          }
+        }
+      });
+    };
+  </script>
+</body>
+</html>
+
