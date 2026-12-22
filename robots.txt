@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rmvapexgroupmarketplace.github.io/rmvapexgroupmarketplace/sitemap-new.xml
-Sitemap: https://rmvapexgroupmarketplace.github.io/rmvapexgroupmarketplace/sitemap.xml
