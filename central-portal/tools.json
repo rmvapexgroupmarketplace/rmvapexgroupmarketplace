@@ -1,4 +1,3 @@
-
 {
   "registry_version": "1.0.0",
   "catalogue_revision": "2026-12-24.1",
@@ -11,18 +10,18 @@
   "default_sort": "name",
   "path_base": "Paths in each tool record are resolved relative to central-portal/index.html.",
   "categories": [
-    "Calculators",
+    "Affiliate Marketing",
     "Business",
-    "Finance",
+    "Calculators",
     "Education",
-    "Productivity",
+    "Finance",
+    "Government & Compliance",
     "Health & Wellness",
     "Media & Design",
-    "Security & Utilities",
-    "Government & Compliance",
+    "Other",
+    "Productivity",
     "Real Estate",
-    "Affiliate Marketing",
-    "Other"
+    "Security & Utilities"
   ],
   "statuses": [
     "published",
