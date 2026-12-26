@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d4af37">
+<meta name="description" content="Official RMV APEX GROUP™ knowledge, education, business-development and digital-innovation ecosystem with optional enquiries, visitor-controlled updates and creator support.">
+<title>RMV APEX GROUP™ | Official Knowledge & Digital Innovation Hub</title>
+<style>
+:root{--gold:#d4af37;--gold2:#f4d675;--ivory:#fffdf5;--paper:#fff8dc;--ink:#10131f;--navy:#0b1526;--muted:#5b6472;--green:#0f766e;--line:#e8dcae;--shadow:0 14px 38px #10131f12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:#1756a9;text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+header{background:linear-gradient(135deg,#fff4bf,var(--ivory) 55%,#f4e4a8);border-bottom:3px solid var(--gold)}
+.topline{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.04em;font-size:clamp(1.25rem,3vw,2rem)}.tag{color:#5b4b16;font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 16px}nav a,.btn{display:inline-block;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:#fffdf5;color:var(--ink);font-weight:700;font-size:.92rem}
+.hero{padding:48px 0 42px}.eyebrow{color:#795e0d;font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem}
+h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.08;margin:.35em 0}h2{font-size:clamp(1.45rem,3vw,2.15rem);line-height:1.2;margin:0 0 14px}h3{margin:0 0 8px}.hero p{font-size:1.1rem;max-width:850px;color:#374151}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn.primary{background:var(--gold);border-color:var(--gold);color:#17130a}.btn.dark{background:var(--navy);color:white;border-color:var(--navy)}
+.clockbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 28px}.clock{background:var(--navy);color:white;padding:15px 18px;border-radius:15px}.clock strong{display:block;color:var(--gold2);font-size:.8rem}.clock span{font-size:1.1rem;font-weight:800}
+section{padding:32px 0;border-bottom:1px solid var(--line)}.lead{color:var(--muted);max-width:900px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}.card.gold{background:linear-gradient(145deg,#fff8dc,#fff)}.num{font-size:.78rem;color:#8b6d10;font-weight:900;letter-spacing:.1em}.pill{display:inline-block;background:#f5edcf;border-radius:999px;padding:4px 9px;font-size:.78rem;font-weight:800}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;font-size:.92rem}th,td{padding:11px 12px;border-bottom:1px solid #eee5c9;text-align:left;vertical-align:top}th{background:#f5edcf}details{background:white;border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin:12px 0}summary{cursor:pointer;font-weight:800}
+.linkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px}.linkitem{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 13px;overflow-wrap:anywhere}.linkitem small{display:block;color:var(--muted)}
+.notice{border-left:4px solid var(--green);background:#eaf6f2;padding:14px 17px;border-radius:8px}.warning{border-left:4px solid #b7791f;background:#fff5df;padding:14px 17px;border-radius:8px}
+footer{background:var(--navy);color:#f8f3df;padding:32px 0;margin-top:28px}footer a{color:var(--gold2)}.footgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+#consent{position:fixed;z-index:50;bottom:14px;left:14px;right:14px;max-width:760px;margin:auto;background:white;border:1px solid var(--gold);box-shadow:0 12px 45px #0003;border-radius:15px;padding:17px;display:none}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:800;background:var(--gold);color:#17130a}button.secondary{background:#eee8d6}button:focus,a:focus{outline:3px solid #1d70c9;outline-offset:2px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:18px;margin-top:22px}
+.tool-card{display:flex;flex-direction:column;min-height:260px;padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,#fff 0%,var(--paper) 100%);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tool-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 42px #10131f1c}
+.tool-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#d4af3720;font-size:1.65rem;margin-bottom:14px}
+.tool-meta{font-size:.72rem;font-weight:850;letter-spacing:.12em;color:#80620b}
+.tool-card h3{margin:7px 0 8px;font-size:1.12rem;line-height:1.35}
+.tool-card p{color:var(--muted);font-size:.93rem;margin:0 0 18px}
+.tool-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;flex-wrap:wrap}
+.status{font-size:.75rem;font-weight:800;border-radius:999px;padding:5px 9px}
+.status.soon{background:#fff0cc;color:#805600}
+.btn.small{padding:8px 12px;font-size:.85rem}.btn.small[aria-disabled="true"]{opacity:.7;cursor:default}
+.tool-note{margin-top:18px;padding:15px 17px;border-left:4px solid var(--gold);border-radius:10px;background:#fff8dc;color:#4e4530;font-size:.92rem}
+nav{position:relative}
+nav a{white-space:nowrap}
+#leadModal{display:none;position:fixed;inset:0;z-index:1000;background:#050505b8;padding:18px;align-items:center;justify-content:center}
+#leadModal.open{display:flex}
+.modal-panel{position:relative;width:min(100%,620px);max-height:min(90vh,780px);overflow:auto;border:1px solid #d4af37;border-radius:22px;background:var(--ivory);box-shadow:0 24px 90px #0008;padding:clamp(22px,4vw,36px)}
+.modal-close{position:absolute;right:15px;top:13px;border:0;background:#10131f;color:white;border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.modal-panel h2{margin:5px 42px 8px 0}
+.modal-panel p{color:var(--muted)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.support-strip{border:1px solid var(--line);background:#fff8dc;border-radius:15px;padding:16px;margin-top:18px}
+.support-strip h3{margin:0 0 6px}
+.modal-fine{font-size:.78rem;color:var(--muted);margin-top:14px}
+body.modal-open{overflow:hidden}
+@media(max-width:650px){.tool-grid{grid-template-columns:1fr}.tool-card{min-height:230px}nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}.modal-actions .btn{flex:1 1 100%;text-align:center}}
+
+@media(max-width:650px){.wrap{width:min(calc(100% - 22px),1160px)}.hero{padding:34px 0}nav{gap:6px}nav a{font-size:.82rem;padding:7px 10px}table{display:block;overflow-x:auto;white-space:normal}.topline{align-items:flex-start}}
+
+/* Section navigation: one selected content view at a time; global header/footer remain available. */
+header{position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+nav a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.page-view{display:none;min-height:48vh;padding-bottom:28px;animation:viewIn .22s ease}
+.page-view.active{display:block}
+@keyframes viewIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.view-intro{padding:14px 16px;margin:10px 0 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#fff8dc,#fff)}
+@media(prefers-reduced-motion:reduce){.page-view{animation:none}}
+
+
+.form-frame{width:100%;min-height:720px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.form-frame iframe{display:block;width:100%;height:900px;border:0;background:#fff}
+#leadNudge{position:fixed;z-index:900;right:18px;bottom:18px;width:min(360px,calc(100% - 36px));display:none;background:#fffdf5;border:1px solid var(--gold);border-radius:18px;padding:17px;box-shadow:0 16px 48px #0003}
+#leadNudge.show{display:block}
+#leadNudge h3{margin:0 34px 6px 0}
+#leadNudge p{margin:5px 0 12px;color:var(--muted);font-size:.92rem}
+#leadNudge .nudge-close{position:absolute;right:10px;top:8px;background:#eee8d6;color:#111;padding:5px 10px}
+@media(max-width:650px){.form-frame{min-height:620px}.form-frame iframe{height:760px}#leadNudge{right:10px;bottom:10px;width:calc(100% - 20px)}}
+
+
+#rmvLeadForm label{display:block;font-weight:600;margin:12px 0;color:var(--ink,#172033)}
+#rmvLeadForm input:not([type=checkbox]),#rmvLeadForm select,#rmvLeadForm textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#172033;font:inherit}
+#rmvLeadForm input:focus,#rmvLeadForm select:focus,#rmvLeadForm textarea:focus{outline:2px solid #d4af37;outline-offset:1px}
+#rmvLeadForm .consent-line{display:flex;align-items:flex-start;gap:10px;font-weight:400}
+#rmvLeadForm .consent-line input{margin-top:4px;flex:0 0 auto}
+\n
+/* Professional identity line and always-visible live clocks below the menu */
+.identity-line{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;width:100%;padding:12px 0}
+.identity-line span{display:inline-block;line-height:1.4}
+.identity-brand{font-weight:900;letter-spacing:.04em;font-size:clamp(1.1rem,2.3vw,1.65rem);white-space:nowrap}
+.identity-owner{font-weight:800;font-size:.92rem}
+.identity-motto{font-weight:600;font-size:.86rem;color:#5b4b16}
+.identity-hub{font-weight:700;font-size:.9rem}
+.time-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;padding:12px;margin:12px 0 0;background:#10233f;color:#fff;border:1px solid #d4af37;border-radius:12px}
+.time-item{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;min-width:0;padding:12px;border:1px solid #52647d;border-radius:10px;background:#172d4b}
+.time-item strong{color:#f3d778;font-size:.86rem;letter-spacing:.02em}
+.time-item span{font-weight:700;font-size:.95rem}
+.time-item small{color:#d8e1ef;font-size:.78rem}
+.footer-identity p{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;margin:0}
+.footer-identity strong{font-size:1.25rem;white-space:nowrap}
+.footer-identity span{font-size:.9rem;line-height:1.5}
+@media(max-width:700px){.identity-line{align-items:flex-start;justify-content:flex-start}.identity-owner,.identity-motto,.identity-hub{width:100%}.time-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}.time-item{padding:9px 7px;gap:4px}.time-item strong{font-size:.69rem}.time-item span{font-size:.76rem;overflow-wrap:anywhere}.time-item small{font-size:.66rem}.footer-identity p{align-items:flex-start;flex-direction:column;gap:6px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="topline">
+   <div class="identity-line" aria-label="Official RMV APEX GROUP identity">
+    <span class="identity-brand">👑 RMV APEX GROUP™</span>
+    <span class="identity-owner">PROPRIETOR AND ADMIN RAMESH MEWALAL VISHWAKARMA 🚩</span>
+    <span class="identity-motto">Discover • Explore • Learn • Grow • Innovation • Enterprise • Excellence</span>
+    <span class="identity-hub">Official Knowledge &amp; Digital Innovation Hub</span>
+   </div>
+  </div>
+  <nav aria-label="Main navigation">
+   <a href="#free-tools" data-nav="free-tools" aria-current="page">🏠 Free Tools</a><a href="#about" data-nav="about">About</a><a href="#founder" data-nav="founder">Founder</a><a href="#pillars" data-nav="pillars">Nine Pillars</a><a href="#ecosystem" data-nav="ecosystem">Ecosystem</a><a href="#lead-capture" data-nav="lead-capture">Stay Connected</a><a href="#support" data-nav="support">Support Me</a><a href="#services" data-nav="services">Services &amp; Pricing</a><a href="#directory" data-nav="directory">Official Links</a><a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+  <section class="time-strip" aria-label="Live visitor and India time">
+   <div class="time-item"><strong>🌍 VISITOR LOCAL TIME</strong><span id="localClock">Loading local time…</span><small id="zone">Device time zone</small></div>
+   <div class="time-item"><strong>🇮🇳 INDIA STANDARD TIME</strong><span id="indiaClock">Loading India time…</span><small>Asia/Kolkata · UTC+05:30</small></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="page-view" id="view-about" data-view="about" aria-labelledby="aboutTitle">
+ <div class="hero" id="about">
+  <div class="eyebrow">Discover • Explore • Learn • Grow</div>
+  <h1 id="aboutTitle">Knowledge, Education, Strategy &amp; Digital Innovation Ecosystem</h1>
+  <p><strong>RMV APEX GROUP™</strong> is a multidisciplinary knowledge, education, business-development and digital-innovation ecosystem headquartered in Mumbai, Maharashtra, India. Founded and administered by Proprietor &amp; Administrator <strong>Ramesh Mewalal Vishwakarma</strong>, the Group brings together practical learning, structured information, strategic thinking and responsible digital solutions across nine connected business pillars.</p>
+  <p>We serve individuals, families, learners, professionals, entrepreneurs and organizations seeking useful knowledge, practical opportunities and informed decisions. Our philosophy is <strong>knowledge before persuasion, transparency before conversion, and visitor welfare before short-term revenue.</strong></p>
+  <div class="actions"><a class="btn primary" href="#pillars">Explore the nine pillars</a><a class="btn dark" href="https://wa.me/918652025006">WhatsApp contact</a><a class="btn" href="https://rmvapexgroupmarketplaces.blogspot.com/">Visit Marketplace</a></div>
+ </div>
+ <div class="clockbar">
+ </div>
+ <section>
+  <h2>Vision</h2>
+  <p class="lead">To architect an integrated, continuously evolving knowledge-and-commerce ecosystem that empowers individuals, families, learners, entrepreneurs and global organizations to discover strategic information, explore practical possibilities, learn responsibly and pursue growth through informed decisions, digital innovation and ethical enterprise.</p>
+  <h2>Mission</h2>
+  <p class="lead">To deploy accessible educational resources, decode complex subjects into actionable intelligence, support independent personal and business decisions, elevate digital awareness, connect visitors with relevant tools and services, and build transparent pathways from learning to digital products, professional advisory and marketplace opportunities.</p>
+  <div class="grid">
+   <article class="card"><h3>Education</h3>Publish accessible, practical and structured learning resources.</article>
+   <article class="card"><h3>Knowledge development</h3>Translate complex topics into understandable information and frameworks.</article>
+   <article class="card"><h3>Business development</h3>Support strategic awareness, leadership, productivity and responsible enterprise.</article>
+   <article class="card"><h3>Digital innovation</h3>Develop and promote useful digital tools, software concepts and original assets.</article>
+   <article class="card"><h3>Professional coordination</h3>Coordinate regulated matters with appropriately authorized specialists.</article>
+   <article class="card"><h3>Ecosystem development</h3>Connect learning, tools, services and commercial opportunities across nine pillars.</article>
+  </div>
+ </section>
+ </div>
+ <div class="page-view" id="view-founder" data-view="founder" aria-label="Founder details">
+ <section id="founder">
+  <h2>Founder, administration &amp; office</h2>
+  <div class="grid">
+   <article class="card gold"><div class="num">PROPRIETOR & ADMINISTRATOR</div><h3>Ramesh Mewalal Vishwakarma 🚩</h3><p><strong>Qualifications</strong><br>B.Com (University of Mumbai); Generative AI Mastermind (Outskill); Digital Marketing (Great Learning Academy).</p></article>
+   <article class="card"><h3>Registered office</h3><p>Shop No. 01, Kenny House, Plot No. 79, Lady Fatima Road, Opposite Mayfair Green, Poisar, Kandivali West, Mumbai – 400067, Maharashtra, India.</p></article>
+   <article class="card"><h3>Contact desks</h3><p>WhatsApp: <a href="https://wa.me/918652025006">+91 8652025006</a><br>Corporate: <a href="mailto:rmvapexgroup@gmail.com">rmvapexgroup@gmail.com</a><br>Consulting: <a href="mailto:rmvapexconsulting@gmail.com">rmvapexconsulting@gmail.com</a><br>Fitness: <a href="mailto:rmvapexgroupfitness@gmail.com">rmvapexgroupfitness@gmail.com</a></p></article>
+   <article class="card"><h3>Supplied registration details</h3><p>MahaRERA Agent Registration: A51900040703<br>GST Practitioner Identifier: 27180002280GPU<br>UDYAM: UDYAM-MH-18-0416132<br>Membership: FMBDPA099</p></article>
+  </div>
+ </section>
+ </div>
+ <div class="page-view" id="view-pillars" data-view="pillars" aria-label="Nine pillars">
+ <section id="pillars">
+  <h2>Complete nine-pillar framework</h2>
+  <p class="lead">The Group develops knowledge and context across these connected areas. Content is educational and subject to the professional boundaries stated below.</p>
+  <div class="grid">
+   <article class="card"><div class="num">01 · ✦</div><h3>Spirituality, Life Wisdom &amp; Personal Growth</h3><p>Life reflections, personal development, motivation, habits, mindfulness and purposeful growth.</p></article>
+   <article class="card"><div class="num">02 · ♟</div><h3>Business Strategy, Leadership, Human Behaviour &amp; Personal Performance</h3><p>Strategy, leadership, decision-making, workplace behaviour, productivity and non-clinical professional development.</p></article>
+   <article class="card"><div class="num">03 · ✿</div><h3>Health, Fitness, Wellness &amp; Well-being</h3><p>General wellness, fitness, healthy routines and lifestyle resources; educational only, not diagnosis or treatment.</p></article>
+   <article class="card"><div class="num">04 · ⚖</div><h3>Government Schemes, Public Benefits &amp; Business Development</h3><p>Information about schemes, public benefits, eligibility and business-development resources.</p></article>
+   <article class="card"><div class="num">05 · ⚖</div><h3>Indian Laws, Taxation &amp; Business Compliance</h3><p>General information about Indian laws, taxation, GST, accounting processes and business compliance.</p></article>
+   <article class="card"><div class="num">06 · ↗</div><h3>Investment Research, Asset Strategies &amp; Wealth Planning</h3><p>Research resources, asset information, investment concepts and long-term wealth-planning topics; no guaranteed yields.</p></article>
+   <article class="card"><div class="num">07 · ₹</div><h3>Personal Finance, Budgeting &amp; Financial Management</h3><p>Budgeting, expense management, savings concepts, financial planning and money-management tools.</p></article>
+   <article class="card"><div class="num">08 · ⌂</div><h3>Real Estate, Property Strategy &amp; Management</h3><p>Property resources, real-estate strategy, property management and related information.</p></article>
+   <article class="card"><div class="num">09 · ◎</div><h3>Global Affiliate Marketing, Strategic Partnerships &amp; Digital Products</h3><p>Global affiliate networks, partnerships, referral programmes, proprietary digital tools, standalone software, templates and commercial digital assets.</p></article>
+  </div>
+ </section>
+ </div>
+ <div class="page-view" id="view-ecosystem" data-view="ecosystem" aria-label="Ecosystem">
+ <section id="ecosystem">
+  <h2>Two connected brands</h2>
+  <div class="grid">
+   <article class="card gold"><h3>RMV APEX GROUP™</h3><p><strong>Knowledge, education, research and information hub.</strong></p><p>Explains concepts, builds learning resources and supports responsible personal and business decisions.</p></article>
+   <article class="card"><h3>RMV APEX GROUP MARKETPLACE™</h3><p><strong>Commercial discovery, comparison and distribution arm.</strong></p><p>Presents relevant products, tools, software, services and digital solutions, including third-party offers and RMV-created assets when released.</p></article>
+  </div>
+ </section>
+ </div>
+ <div class="page-view active" id="view-free-tools" data-view="free-tools" aria-label="Free tools">
+ <section id="free-tools">
+  <div class="section-head"><div><div class="eyebrow">OPEN ACCESS • PRACTICAL UTILITIES</div><h2>Free Digital Tools</h2></div><span class="pill">Free edition</span></div>
+  <p class="lead">Explore practical browser-based utilities from RMV APEX GROUP™. Tools are displayed as they become available. Select a card to open the tool; if a tool has not yet been published, its card is clearly marked as coming soon.</p>
+  <div class="card gold">
+   <h3>🛠️ Free tools are being prepared</h3>
+   <p>New browser-based utilities will appear here after they are tested and published. Please check back soon.</p>
+  </div>
+  <div class="tool-note">The tool directory will be populated automatically after tools are published and deployed.</div>
+<strong>Tool directory:</strong> New tools added to the public repository can be discovered automatically by the build script. A tool appears as available only after its page is published and deployed.</div>
+ </section>
+ </div>
+ 
+<div class="page-view" id="view-lead-capture" data-view="lead-capture" aria-label="Lead capture and community updates">
+ <section id="lead-capture">
+  <div class="eyebrow">STAY INFORMED • LEARN • GROW</div>
+  <h2>RMV APEX GROUP™ Updates &amp; Enquiry Centre</h2>
+  <p class="lead">A simple, transparent way to request information, ask about services, and stay connected with new tools and learning resources. Choose only the updates or contact you want.</p>
+  <div class="grid">
+   <article class="card gold"><h3>📩 Request information</h3><p>Tell us what you are interested in and prepare a message for the official team. You control what is sent.</p></article>
+   <article class="card"><h3>💬 WhatsApp support</h3><p>Send your enquiry or update preference to the official WhatsApp contact: +91 8652025006.</p><a class="btn dark" href="https://wa.me/918652025006" target="_blank" rel="noopener noreferrer">Open WhatsApp ↗</a></article>
+  </div>
+  <div class="card" style="margin-top:18px">
+   <h3>📝 Enquiry, lead capture &amp; update preferences</h3>
+   <p class="lead">Fill in only what you wish to share. Choose an interest and preferred channel. The form creates a message for WhatsApp or email; it does not silently submit or subscribe you.</p>
+   <form id="rmvLeadForm">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+     <label>Name (optional)<input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name"></label>
+     <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+     <label>WhatsApp / phone (optional)<input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+91…"></label>
+     <label>Preferred contact channel<select name="channel"><option value="WhatsApp">WhatsApp</option><option value="Email">Email</option><option value="No follow-up; enquiry only">No follow-up; enquiry only</option></select></label>
+     <label>How often would you like updates?<select name="frequency"><option value="Only reply to this enquiry">Only reply to this enquiry</option><option value="Important announcements only">Important announcements only</option><option value="Monthly digest">Monthly digest</option><option value="Weekly updates">Weekly updates</option><option value="No updates">No updates</option></select></label>
+     <label>Best time to contact you<select name="contact_time"><option value="Any reasonable time">Any reasonable time</option><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option><option value="Evening">Evening</option><option value="Do not call; message only">Do not call; message only</option></select></label>
+    </div>
+    <label>What are you interested in?<select name="interest" required>
+     <option value="">Please choose</option>
+     <option>New free tools</option><option>Knowledge and learning updates</option><option>Business services and consulting</option><option>Digital products and marketplace</option><option>Partnerships and collaboration</option><option>General enquiry or support</option><option>Creator support information</option>
+    </select></label>
+    <label>Your message (optional)<textarea name="message" rows="4" maxlength="1000" placeholder="How can we help? Please don't include confidential or sensitive details."></textarea></label>
+    <label class="consent-line"><input type="checkbox" name="consent" required> I agree that RMV APEX GROUP™ may use the contact details I choose to provide to respond to this enquiry and, only if I have selected an update frequency other than “No updates”, send the updates I requested. I can opt out or request deletion at any time by emailing rmvapexgroup@gmail.com.</label>
+    <div class="modal-actions"><button class="btn primary" type="submit">Prepare WhatsApp message</button><button class="btn" type="button" id="rmvLeadEmail">Prepare Email</button></div>
+    <p id="rmvLeadStatus" class="modal-fine" aria-live="polite">Your details are not stored by this webpage. Review the prepared message in WhatsApp or your email app and press Send yourself.</p>
+   </form>
+  </div>
+  <div class="grid" style="margin-top:16px">
+   <article class="card gold">
+    <h3>🔔 Your update preferences stay in your control</h3>
+    <p>Choose enquiry-only, important announcements, a monthly digest or weekly updates. No selection is pre-ticked and no one is added to a marketing list by simply visiting this page.</p>
+   </article>
+   <article class="card">
+    <h3>🛡️ Privacy, retention &amp; opt-out</h3>
+    <p>This static webpage does not save form entries to a database or send them automatically. Your message is handed to WhatsApp or your email app only after you choose a button and review it. The team should retain submitted enquiries only as long as needed to respond, provide requested updates or meet legal obligations, then securely delete or anonymise them.</p>
+    <p><strong>Change your mind:</strong> Email <a href="mailto:rmvapexgroup@gmail.com?subject=Update%20preferences%20or%20delete%20my%20details">rmvapexgroup@gmail.com</a> with “Stop updates” or “Delete my details”, or message the official WhatsApp number.</p>
+   </article>
+  </div>
+  <div class="notice" style="margin-top:16px"><strong>Honest lead-capture notice:</strong> A lead is not recorded or subscribed by this page. It becomes an enquiry only when you personally send the prepared WhatsApp/email message or submit the official client enquiry form. No false urgency, forced subscription or unsolicited follow-up.</div>
+  <p style="margin-top:16px"><a class="btn primary" href="#support" data-nav="support">Explore Support Me</a> <a class="btn" href="#free-tools" data-nav="free-tools">Back to Free Tools</a></p>
+ </section>
+</div>
+
+<div class="page-view" id="view-support" data-view="support" aria-label="Support RMV APEX GROUP">
+ <section id="support">
+  <div class="eyebrow">VOLUNTARY CREATOR SUPPORT</div>
+  <h2>💛 Support RMV APEX GROUP™</h2>
+  <p class="lead">Your voluntary contribution can help support the time and resources behind educational content, accessible digital tools and community projects. Support is entirely optional. Free tools remain free regardless of whether you contribute.</p>
+  <div class="grid">
+   <article class="card gold"><h3>☕ Buy Me a Coffee</h3><p>Support the work through the creator support platform.</p><a class="btn primary" href="https://buymeacoffee.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer">Buy Me a Coffee ↗</a></article>
+   <article class="card"><h3>💛 Ko-fi</h3><p>Make a voluntary contribution through Ko-fi.</p><a class="btn" href="https://ko-fi.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer">Support on Ko-fi ↗</a></article>
+   <article class="card"><h3>📱 Google Pay / UPI</h3><p>Request the current verified UPI ID or payment QR directly before paying. No UPI ID has been supplied for publication on this page.</p><a class="btn dark" href="https://wa.me/918652025006?text=Hello%2C%20please%20share%20the%20verified%20Google%20Pay%2FUPI%20payment%20details%20for%20RMV%20APEX%20GROUP." target="_blank" rel="noopener noreferrer">Request Google Pay details ↗</a></article>
+   <article class="card"><h3>🏦 SBI Savings Bank Transfer</h3><p>Request verified State Bank of India beneficiary and bank-transfer details through the official WhatsApp contact. Account details are intentionally not displayed publicly.</p><a class="btn dark" href="https://wa.me/918652025006?text=Hello%2C%20please%20share%20the%20verified%20SBI%20savings%20bank%20transfer%20details%20for%20RMV%20APEX%20GROUP." target="_blank" rel="noopener noreferrer">Request SBI bank details ↗</a></article>
+  </div>
+  <div class="card" style="margin-top:18px">
+   <h3>🧾 Share payment receipt through WhatsApp</h3>
+   <p>After making a payment, open WhatsApp using the button below, send the message and manually attach your payment receipt or transaction screenshot in the chat. Please hide unrelated balances and personal information before sharing.</p>
+   <a class="btn primary" href="https://wa.me/918652025006?text=Hello%20RMV%20APEX%20GROUP%2C%20I%20have%20made%20a%20voluntary%20support%20payment.%20I%20am%20sharing%20the%20payment%20receipt%20for%20reference.%20Please%20confirm%20receipt." target="_blank" rel="noopener noreferrer">Share receipt on WhatsApp ↗</a>
+   <p class="modal-fine">WhatsApp does not attach a receipt automatically. Attach the file yourself after the chat opens. A screenshot or payment notification is not proof that funds have cleared; confirmation should be based on the beneficiary's bank/payment account.</p>
+  </div>
+  <div class="warning" style="margin-top:16px"><strong>Payment security:</strong> Verify the recipient name, UPI ID/account number and amount inside your payment app or bank channel before authorizing payment. Never share OTPs, UPI PINs, passwords, card PINs, CVV or banking credentials. Do not pay based only on an unsolicited message or screenshot.</div>
+ </section>
+</div>
+
+<div class="page-view" id="view-services" data-view="services" aria-label="Services and pricing">
+ <section id="services">
+  <h2>Services, products &amp; indicative pricing</h2>
+  <p class="lead">INR is the controlling base currency. Figures below are indicative starting points or ranges from the supplied profile, not binding quotations. Scope, taxes, provider fees and written terms determine the final amount.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Product / service tier</th><th>Level</th><th>Indicative INR</th></tr></thead><tbody>
+   <tr><td>01</td><td>Basic Utility SaaS Suite – Starter</td><td>Starter</td><td>₹1,499+</td></tr>
+   <tr><td>02</td><td>Spirituality &amp; Life Wisdom Assets</td><td>Professional</td><td>₹2,499–₹15,000</td></tr>
+   <tr><td>03</td><td>Health &amp; Well-being Frameworks</td><td>Professional</td><td>₹2,999–₹25,000</td></tr>
+   <tr><td>04</td><td>Relationship &amp; Family Dynamics</td><td>Professional</td><td>₹2,499–₹15,000</td></tr>
+   <tr><td>05</td><td>Compliance &amp; Tax Architecture</td><td>Professional</td><td>₹2,499–₹15,000</td></tr>
+   <tr><td>06</td><td>Finance, Investment &amp; Real Estate Pro</td><td>Enterprise</td><td>₹4,999–₹50,000+</td></tr>
+   <tr><td>07</td><td>Business, Franchise &amp; Startup Advisory</td><td>Enterprise</td><td>₹4,999–₹75,000+</td></tr>
+   <tr><td>08</td><td>Digital, SEO &amp; Ecommerce Deployments</td><td>Enterprise</td><td>₹7,500–₹100,000+</td></tr>
+   <tr><td>09</td><td>Advanced Knowledge &amp; Creative Training</td><td>Professional</td><td>₹2,999–₹35,000</td></tr>
+   <tr><td>10</td><td>Premium Marketplace Subscription</td><td>Monthly</td><td>₹999/month</td></tr>
+   <tr><td>11</td><td>Elite Marketplace Lifetime Access</td><td>Lifetime</td><td>₹49,999+</td></tr>
+   <tr><td>12</td><td>Proprietary Software &amp; Licensing</td><td>Enterprise</td><td>₹4,999–₹499,999+</td></tr>
+   <tr><td>13</td><td>Custom Web Application Architecture</td><td>Enterprise</td><td>₹75,000–₹500,000+</td></tr>
+   <tr><td>14</td><td>Supreme Enterprise Custom Solutions</td><td>Supreme</td><td>₹500,000–₹2,500,000+</td></tr>
+   <tr><td>15</td><td>Elite Infrastructure Maintenance</td><td>Monthly retainer</td><td>₹15,000–₹75,000/month</td></tr>
+  </tbody></table></div>
+  <details><summary>Specialized scoping matrix (S01–S15)</summary>
+   <div style="overflow-x:auto"><table><thead><tr><th>Code</th><th>Scope</th><th>Indicative INR</th></tr></thead><tbody>
+    <tr><td>S01</td><td>Digital transformation – starter deployment</td><td>₹7,500+</td></tr><tr><td>S02</td><td>Digital transformation – professional matrix</td><td>₹25,000+</td></tr><tr><td>S03</td><td>Digital transformation – enterprise scaling</td><td>₹75,000+</td></tr><tr><td>S04</td><td>Digital transformation – custom sovereign</td><td>₹100,000+</td></tr><tr><td>S05</td><td>Software licensing – basic license</td><td>₹4,999+</td></tr><tr><td>S06</td><td>Software licensing – professional pro</td><td>₹49,999+</td></tr><tr><td>S07</td><td>Software licensing – enterprise command</td><td>₹199,999+ (scope-defined)</td></tr><tr><td>S08</td><td>Software licensing – custom IP architecture</td><td>Individually quoted</td></tr><tr><td>S09</td><td>Web app development – starter UI/UX</td><td>₹75,000+</td></tr><tr><td>S10</td><td>Web app development – professional matrix</td><td>₹250,000+</td></tr><tr><td>S11</td><td>Web app development – enterprise core</td><td>₹500,000+</td></tr><tr><td>S12</td><td>Enterprise custom solutions – entry enterprise</td><td>₹500,000+</td></tr><tr><td>S13</td><td>Enterprise custom solutions – professional scale</td><td>₹1,000,000+</td></tr><tr><td>S14</td><td>Enterprise custom solutions – advanced sovereign</td><td>₹2,500,000+</td></tr><tr><td>S15</td><td>Premium retainer – maintenance</td><td>₹15,000–₹75,000/month</td></tr>
+   </tbody></table></div>
+  </details>
+  <p class="notice"><strong>Commercial terms:</strong> INR controls. Foreign-currency equivalents are estimates and may change. Taxes, gateway/bank fees and international remittance costs may apply. Custom engagements require a written scope, milestones, delivery schedule, acceptance criteria and payment terms. No guaranteed investment returns or business outcomes.</p>
+ </section>
+ </div>
+ <div class="page-view" id="view-directory" data-view="directory" aria-label="Official links">
+ <section id="directory">
+  <h2>Official Websites &amp; Digital Resources</h2>
+  <p class="lead">Only the five verified destinations selected by the Founder are listed here.</p>
+  <div class="linkgrid" id="officialLinks"></div>
+ </section>
+ </div>
+ <div class="page-view" id="view-contact" data-view="contact" aria-label="Contact and policies">
+ <section id="contact">
+  <h2>Enquiries, support &amp; payment guidance</h2>
+  <div class="grid">
+   <article class="card"><h3>General enquiries</h3><p><a href="mailto:rmvapexgroup@gmail.com">rmvapexgroup@gmail.com</a><br><a href="https://wa.me/918652025006">WhatsApp: +91 8652025006</a></p></article>
+   <article class="card"><h3>Consulting &amp; compliance desk</h3><p><a href="mailto:rmvapexconsulting@gmail.com">rmvapexconsulting@gmail.com</a></p></article>
+   <article class="card"><h3>Health &amp; fitness desk</h3><p><a href="mailto:rmvapexgroupfitness@gmail.com">rmvapexgroupfitness@gmail.com</a></p></article>
+   <article class="card"><h3>Creator support</h3><p><a href="https://buymeacoffee.com/rameshmewalalvishwakarma">Buy Me a Coffee</a><br><a href="https://ko-fi.com/rameshmewalalvishwakarma">Ko-fi</a><br><a href="#support">Google Pay / SBI &amp; receipt options</a></p></article>
+  </div>
+  <div class="warning" style="margin-top:14px"><strong>Payment safety:</strong> Request an invoice and verified payment instructions through an established official contact channel. Confirm beneficiary and amount inside your payment app. Receipt submission is not proof of cleared funds. Never share OTPs, UPI PINs, passwords, card PINs, CVV or banking credentials. International transfer details must be confirmed directly; none are published here.</div>
+  <p><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=dialog" target="_blank" rel="noopener">Open client enquiry form</a> <a class="btn" href="https://wa.me/918652025006" target="_blank" rel="noopener">Contact on WhatsApp</a></p>
+ </section>
+ <section id="privacy">
+  <h2>Privacy, analytics &amp; visitor protection</h2>
+  <p>Enquiry information must be collected transparently, for a stated purpose and with appropriate consent. Provide a privacy notice, retention/deletion route and contact channel. Do not send names, email addresses, phone numbers, form contents, precise addresses, payment references or credentials to analytics providers.</p>
+  <p>Three GA4 measurement destinations were supplied for the ecosystem: <code>G-44LK10MTZQ</code>, <code>G-M0D5RV7EFT</code> and <code>G-LFT0NRT70J</code>. This page does not load analytics by default. Add and test a consent-management implementation before enabling analytics; ensure consent choices meet applicable requirements and that tags load only after the appropriate consent.</p>
+  <p>Observe applicable privacy law, including India's DPDP framework and GDPR where applicable. Do not claim a form, webhook, checkout or analytics integration works until tested with the real endpoint and account.</p>
+ </section>
+ <section id="boundaries">
+  <h2>Professional boundaries &amp; customer protection</h2>
+  <p>Legal, taxation, investment, personal-finance and wellness material is educational, not individualized legal, tax, investment, financial or medical advice. Where regulated expertise is required, coordinate with an appropriately authorized specialist. Health content is not diagnosis or treatment; business-behaviour content is non-clinical. No guaranteed returns, health outcomes, business results or approvals.</p>
+  <p>No false urgency, fabricated testimonials or deceptive scarcity. Third-party providers remain responsible for their own terms, billing, delivery, warranties, support, cancellations and refunds. Disclose affiliate/referral relationships near relevant offers.</p>
+ </section>
+ </div>
+</main>
+<footer>
+ <div class="wrap footgrid">
+  <div class="footer-identity">
+   <p><strong>👑 RMV APEX GROUP™</strong><span>PROPRIETOR AND ADMIN RAMESH MEWALAL VISHWAKARMA 🚩</span><span>Discover • Explore • Learn • Grow • Innovation • Enterprise • Excellence</span><span>Official Knowledge &amp; Digital Innovation Hub</span></p>
+  </div>
+  <div><h3>Official contact</h3><p>Shop No. 01, Kenny House, Plot No. 79, Lady Fatima Road, Poisar, Kandivali West, Mumbai – 400067, Maharashtra, India.</p><p><a href="mailto:rmvapexgroup@gmail.com">rmvapexgroup@gmail.com</a></p></div>
+  <div><h3>Important notice</h3><p>Profile details, registrations, links and prices are reproduced from information supplied by the proprietor and are not independently verified by this page. Verify details before publication and use.</p></div>
+ </div>
+ <div class="wrap" style="border-top:1px solid #ffffff30;margin-top:22px;padding-top:15px;font-size:.85rem">© <span id="year"></span> RMV APEX GROUP™. All rights reserved. · Built for accessible, responsible digital discovery.</div>
+</footer>
+
+<div id="leadModal" aria-hidden="true">
+ <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+  <button class="modal-close" id="leadClose" type="button" aria-label="Close">×</button>
+  <div class="eyebrow">WELCOME TO THE RMV APEX COMMUNITY</div>
+  <h2 id="leadTitle">Discover • Learn • Grow with us</h2>
+  <p>Get in touch for tool updates, knowledge resources, business enquiries or support. Choose the channel that suits you. No information is submitted automatically by this pop-up.</p>
+  <div class="modal-actions">
+   <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Send an enquiry</a>
+   <a class="btn dark" href="https://wa.me/918652025006" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+  </div>
+  <div class="support-strip">
+   <h3>💛 Support the knowledge &amp; digital tools journey</h3>
+   <p>If you find the resources useful, you may voluntarily support the work. Support is optional and does not affect access to free tools.</p>
+   <div class="modal-actions">
+    <a class="btn" href="https://buymeacoffee.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a>
+    <a class="btn" href="https://ko-fi.com/rameshmewalalvishwakarma" target="_blank" rel="noopener noreferrer">💛 Support on Ko-fi</a>
+   </div>
+  </div>
+  <p class="modal-fine">You choose whether to follow a link. Enquiry details are handled by the linked provider and are subject to its privacy terms. This website does not claim that a submission has been received until the provider confirms it. <a href="#contact" id="modalContactLink">Contact details</a>.</p>
+  <button class="btn" id="laterBtn" type="button">Maybe later</button>
+ </div>
+</div>
+
+<div id="consent" role="dialog" aria-live="polite" aria-label="Privacy choices">
+ <strong>Privacy choices</strong><p>This homepage does not activate analytics by default. If analytics is enabled in a future release, your choice should be recorded before any analytics tags load. Read the privacy notice and choose whether to allow optional analytics.</p>
+ <button id="deny">Reject optional analytics</button> <button class="secondary" id="accept">Allow optional analytics</button>
+</div>
+
+<div id="leadNudge" role="region" aria-label="Stay connected with RMV APEX GROUP">
+ <button class="nudge-close" id="nudgeClose" type="button" aria-label="Dismiss reminder">×</button>
+ <div class="eyebrow">STAY CONNECTED</div>
+ <h3>Stay connected with useful updates</h3>
+ <p>Have a question or want to request updates? Open the enquiry page and choose WhatsApp or email. No automatic subscription.</p>
+ <a class="btn primary small" href="#lead-capture" data-nav="lead-capture">Enquiry &amp; updates</a>
+ <a class="btn small" href="#support" data-nav="support">Support Me</a>
+</div>
+
+<script>
+// Accessible single-view navigation. The brand header and official footer remain on every view.
+const viewMap={"lead-capture":"view-lead-capture",support:"view-support",about:"view-about",founder:"view-founder",pillars:"view-pillars",ecosystem:"view-ecosystem","free-tools":"view-free-tools",services:"view-services",directory:"view-directory",contact:"view-contact"};
+function showView(name,updateHash=true){const key=viewMap[name]?name:"free-tools";document.querySelectorAll(".page-view").forEach(v=>{const active=v.id===viewMap[key];v.classList.toggle("active",active);v.setAttribute("aria-hidden",String(!active));});document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});if(updateHash&&location.hash!=="#"+key)history.replaceState(null,"","#"+key);window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showView(a.dataset.nav);}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{const key=a.getAttribute("href").slice(1);const match=Object.keys(viewMap).find(k=>k===key);if(match&&!a.hasAttribute("data-nav"))a.addEventListener("click",e=>{e.preventDefault();showView(match);});});
+const initialView=location.hash?location.hash.slice(1):"free-tools";showView(initialView,false);
+window.addEventListener("hashchange",()=>showView(location.hash.slice(1),false));
+const officialLinks = [
+["Main website","https://rmvapexgroup.blogspot.com/","🌐"],
+["Marketplace website","https://rmvapexgroupmarketplaces.blogspot.com/","🛍️"],
+["Client enquiry form","https://docs.google.com/forms/d/e/1FAIpQLSclRrqnbNNfzMiUTvQihZP0AnB4k0cK1OGnhZGHcQgkTNG0Lg/viewform?usp=dialog","📝"],
+["Founder digital business card","https://ramesh27952.wcard.me","💳"],
+["WhatsApp catalogue","https://wa.me/c/918652025006","🛒"]
+];
+const container=document.getElementById("officialLinks");
+officialLinks.forEach(([name,url,icon])=>{const el=document.createElement("a");el.className="linkitem";el.href=url;el.target="_blank";el.rel="noopener noreferrer";el.innerHTML=`<strong>${icon} ${name}</strong><small>${url}</small>`;container.appendChild(el)});
+function clocks(){const now=new Date();document.getElementById("localClock").textContent=new Intl.DateTimeFormat(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);document.getElementById("zone").textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||"Device time zone";document.getElementById("indiaClock").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now)}
+clocks();setInterval(clocks,1000);document.getElementById("year").textContent=new Date().getFullYear();
+// Consent preference UI only. Analytics scripts are intentionally not loaded by this starter page.
+const consent=document.getElementById("consent");
+if(!localStorage.getItem("rmvPrivacyChoice")) consent.style.display="block";
+function saveChoice(value){localStorage.setItem("rmvPrivacyChoice",value);consent.style.display="none"}
+document.getElementById("deny").addEventListener("click",()=>saveChoice("rejected"));
+document.getElementById("accept").addEventListener("click",()=>saveChoice("accepted-no-tags-configured"));
+
+
+// Optional welcome prompt: capped to once per 7 days and fully dismissible.
+(function(){
+ const modal=document.getElementById("leadModal"), close=document.getElementById("leadClose"), later=document.getElementById("laterBtn");
+ const key="rmvLeadModalDismissedAt", sevenDays=7*24*60*60*1000, last=Number(localStorage.getItem(key)||0);
+ function hide(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");localStorage.setItem(key,String(Date.now()));}
+ if(Date.now()-last>=sevenDays){
+  setTimeout(()=>{if(!document.querySelector("#leadModal.open")){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");}},14000);
+ }
+ close.addEventListener("click",hide);later.addEventListener("click",hide);
+ modal.addEventListener("click",e=>{if(e.target===modal)hide();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))hide();});
+ const contactLink=document.getElementById("modalContactLink");
+ if(contactLink)contactLink.addEventListener("click",()=>{hide();});
+})();
+
+// Respectful reminder: one display per 7 days, dismissible, and never an automatic subscription.
+(function(){
+ const key="rmvLeadNudgeDismissedAt", nudge=document.getElementById("leadNudge");
+ const dismissed=Number(localStorage.getItem(key)||0), sevenDays=7*24*60*60*1000;
+ if(Date.now()-dismissed<sevenDays) return;
+ let shown=false;
+ function reveal(){if(shown) return;shown=true;nudge.classList.add("show");}
+ const timer=setTimeout(reveal,22000);
+ window.addEventListener("scroll",function onScroll(){
+   if(window.scrollY>Math.max(500,document.documentElement.scrollHeight*.35)){reveal();window.removeEventListener("scroll",onScroll);}
+ },{passive:true});
+ document.addEventListener("mouseout",function(e){if(e.clientY<=0) reveal();});
+ function dismiss(){nudge.classList.remove("show");localStorage.setItem(key,String(Date.now()));clearTimeout(timer);}
+ document.getElementById("nudgeClose").addEventListener("click",dismiss);
+ nudge.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>nudge.classList.remove("show")));
+})();
+
+
+// Enquiry helper: prepares a message for the visitor to review and send; this page stores no lead data.
+(function(){
+ const form=document.getElementById("rmvLeadForm");
+ if(!form) return;
+ const status=document.getElementById("rmvLeadStatus");
+ function buildMessage(){
+  const d=new FormData(form);
+  const lines=[
+   "Hello RMV APEX GROUP,",
+   "I would like to make an enquiry / share my update preferences.",
+   "Name: "+(d.get("name")||"Not provided"),
+   "Email: "+(d.get("email")||"Not provided"),
+   "WhatsApp / phone: "+(d.get("phone")||"Not provided"),
+   "Preferred channel: "+(d.get("channel")||"Not specified"),
+   "Interest: "+(d.get("interest")||"Not specified"),
+   "Update frequency: "+(d.get("frequency")||"Not specified"),
+   "Best contact time: "+(d.get("contact_time")||"Not specified"),
+   "Message: "+(d.get("message")||"No additional message"),
+   "Consent: Visitor has actively agreed to the purpose stated on the website."
+  ];
+  return lines.join("\\n");
+ }
+ form.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!form.reportValidity()) return;
+  const d=new FormData(form);
+  if(d.get("channel")==="No follow-up; enquiry only"){
+   status.textContent="You selected enquiry only. Your WhatsApp app will open with the message ready for your review; nothing is sent until you press Send.";
+  } else {
+   status.textContent="WhatsApp is opening with your message ready for review. Nothing is sent until you press Send.";
+  }
+  window.open("https://wa.me/918652025006?text="+encodeURIComponent(buildMessage()),"_blank","noopener,noreferrer");
+ });
+ document.getElementById("rmvLeadEmail").addEventListener("click",function(){
+  if(!form.reportValidity()) return;
+  const d=new FormData(form);
+  const subject=encodeURIComponent("RMV APEX GROUP enquiry: "+(d.get("interest")||"General enquiry"));
+  const body=encodeURIComponent(buildMessage());
+  status.textContent="Your email app is opening with the message ready for review. Nothing is sent until you press Send.";
+  window.location.href="mailto:rmvapexgroup@gmail.com?subject="+subject+"&body="+body;
+ });
+})();
+
+</script>
+</body>
+</html>
